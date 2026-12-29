@@ -13,38 +13,17 @@
     font-size: 13px;
     line-height: 1.5;
   }
-  .app {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  /* Header bar */
+  .app { display: flex; flex-direction: column; gap: 10px; }
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     padding: 10px 14px;
     background: var(--card, #f8fafc);
     border: 1px solid var(--border, #e2e8f0);
     border-radius: var(--radius, 10px);
   }
-  .title-block h1 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--card-foreground, #0f172a);
-  }
-  .title-block p {
-    font-size: 12px;
-    color: var(--muted-foreground, #64748b);
-    margin-top: 2px;
-  }
-  .view-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
+  .title-block h1 { font-size: 15px; font-weight: 700; color: var(--card-foreground, #0f172a); }
+  .title-block p { font-size: 12px; color: var(--muted-foreground, #64748b); margin-top: 2px; }
+  .view-pills { display: flex; flex-wrap: wrap; gap: 5px; }
   .btn {
     border: 1px solid var(--border, #cbd5e1);
     background: var(--secondary, #f1f5f9);
@@ -56,277 +35,103 @@
     transition: background 0.15s, color 0.15s, border-color 0.15s;
     user-select: none;
   }
-  .btn:hover {
-    background: var(--accent, #e2e8f0);
-    color: var(--accent-foreground, #0f172a);
-  }
-  .btn.active {
-    background: var(--primary, #2563eb);
-    color: var(--primary-foreground, #ffffff);
-    border-color: var(--primary, #2563eb);
-  }
-  .btn.toggle-on {
-    background: var(--primary, #2563eb);
-    color: var(--primary-foreground, #ffffff);
-    border-color: var(--primary, #2563eb);
-  }
+  .btn:hover { background: var(--accent, #e2e8f0); color: var(--accent-foreground, #0f172a); }
+  .btn.active { background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff); border-color: var(--primary, #2563eb); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Step bar */
-  .steps-bar {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
-  }
-  @media (max-width: 720px) {
-    .steps-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
+  .steps-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 720px) { .steps-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .step-chip {
-    text-align: left;
-    padding: 7px 9px;
-    border-radius: var(--radius, 8px);
+    text-align: left; padding: 7px 9px; border-radius: var(--radius, 8px);
     border: 1px solid var(--border, #e2e8f0);
-    background: var(--card, #ffffff);
-    color: var(--card-foreground, #1e293b);
-    cursor: pointer;
-    transition: all 0.15s;
+    background: var(--card, #ffffff); color: var(--card-foreground, #1e293b);
+    cursor: pointer; transition: all 0.15s;
   }
-  .step-chip:hover {
-    background: var(--accent, #f1f5f9);
-    color: var(--accent-foreground, #0f172a);
-  }
-  .step-chip.active {
-    border-color: var(--primary, #2563eb);
-    background: var(--primary, #2563eb);
-    color: var(--primary-foreground, #ffffff);
-  }
-  .step-chip .s-num {
-    font-size: 11px;
-    font-weight: 700;
-    opacity: 0.85;
-    display: block;
-  }
-  .step-chip .s-name {
-    font-size: 12px;
-    font-weight: 600;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .step-chip:hover { background: var(--accent, #f1f5f9); color: var(--accent-foreground, #0f172a); }
+  .step-chip.active { border-color: var(--primary, #2563eb); background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff); }
+  .step-chip .s-num { font-size: 11px; font-weight: 700; opacity: 0.85; display: block; }
+  .step-chip .s-name { font-size: 12px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Main layout: 3D viewport + info/controls */
-  .main-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 10px;
-    align-items: stretch;
-  }
-  @media (max-width: 780px) {
-    .main-grid { grid-template-columns: 1fr; }
-  }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 10px; align-items: stretch; }
+  @media (max-width: 780px) { .main-grid { grid-template-columns: 1fr; } }
 
   .stage-wrap {
-    position: relative;
-    height: 490px;
-    border-radius: var(--radius, 10px);
-    overflow: hidden;
+    position: relative; height: 490px;
+    border-radius: var(--radius, 10px); overflow: hidden;
     border: 1px solid var(--border, #cbd5e1);
-    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
   }
-  @media (max-width: 640px) {
-    .stage-wrap { height: 380px; }
+  @media (max-width: 640px) { .stage-wrap { height: 380px; } }
+  .stage-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; cursor: grab; touch-action: none;
   }
-  #canvas3d {
-    touch-action: none;
-    width: 100%;
-    height: 100%;
-    display: block;
-    cursor: grab;
-  }
-  #canvas3d:active { cursor: grabbing; }
+  .stage-canvas:active { cursor: grabbing; }
 
-  /* Floating 3D labels overlay */
-  #labels-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  #labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .tag3d {
-    position: absolute;
-    transform: translate(-50%, -100%);
-    padding: 3px 7px;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    background: rgba(15, 23, 42, 0.82);
-    color: #f8fafc;
+    position: absolute; transform: translate(-50%, -100%);
+    padding: 3px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    background: rgba(15, 23, 42, 0.84); color: #f8fafc;
     border: 1px solid rgba(148, 163, 184, 0.45);
-    backdrop-filter: blur(4px);
     box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-    transition: opacity 0.15s;
+    transition: opacity 0.12s;
   }
-  .tag3d.hot { border-color: #ef4444; background: rgba(127, 29, 29, 0.88); }
-  .tag3d.cold { border-color: #3b82f6; background: rgba(30, 58, 138, 0.88); }
-  .tag3d.warn { border-color: #f59e0b; background: rgba(120, 53, 15, 0.9); }
-  .tag3d.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.88); }
+  .tag3d.hot { border-color: #ef4444; background: rgba(127, 29, 29, 0.9); }
+  .tag3d.cold { border-color: #3b82f6; background: rgba(30, 58, 138, 0.9); }
+  .tag3d.warn { border-color: #f59e0b; background: rgba(120, 53, 15, 0.92); }
+  .tag3d.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.9); }
 
-  .hud-bottom {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+  .engine-badge {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72); color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.3);
     pointer-events: none;
   }
-  .hud-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    pointer-events: auto;
+  .hud-bottom {
+    position: absolute; left: 10px; right: 10px; bottom: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: none;
   }
+  .hud-group { display: flex; flex-wrap: wrap; gap: 5px; pointer-events: auto; }
   .hud-btn {
     border: 1px solid rgba(148, 163, 184, 0.4);
-    background: rgba(15, 23, 42, 0.78);
-    color: #f1f5f9;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.8); color: #f1f5f9;
+    padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;
   }
   .hud-btn:hover { background: rgba(30, 41, 59, 0.95); }
   .hud-btn.on { background: #2563eb; border-color: #60a5fa; color: #fff; }
-  .hud-hint {
-    font-size: 11px;
-    color: #cbd5e1;
-    background: rgba(15, 23, 42, 0.68);
-    padding: 4px 8px;
-    border-radius: 6px;
-  }
+  .hud-hint { font-size: 11px; color: #cbd5e1; background: rgba(15, 23, 42, 0.72); padding: 4px 8px; border-radius: 6px; }
 
-  /* Side Panel */
   .side-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: var(--card, #f8fafc);
-    border: 1px solid var(--border, #e2e8f0);
-    border-radius: var(--radius, 10px);
-    padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--card, #f8fafc); border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px); padding: 14px;
   }
-  .card-sec {
-    border-bottom: 1px solid var(--border, #e2e8f0);
-    padding-bottom: 10px;
-  }
+  .card-sec { border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 10px; }
   .card-sec:last-child { border-bottom: none; padding-bottom: 0; }
-  .sec-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary, #2563eb);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .step-desc {
-    font-size: 12.5px;
-    color: var(--card-foreground, #1e293b);
-    margin-bottom: 6px;
-  }
-  .step-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .step-bullets li {
-    font-size: 12px;
-    color: var(--muted-foreground, #475569);
-    padding-left: 12px;
-    position: relative;
-  }
-  .step-bullets li::before {
-    content: "•";
-    position: absolute;
-    left: 2px;
-    color: var(--primary, #2563eb);
-    font-weight: 700;
-  }
+  .sec-title { font-size: 12px; font-weight: 700; color: var(--primary, #2563eb); margin-bottom: 6px; }
+  .step-desc { font-size: 12.5px; color: var(--card-foreground, #1e293b); margin-bottom: 6px; }
+  .step-bullets { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .step-bullets li { font-size: 12px; color: var(--muted-foreground, #475569); padding-left: 12px; position: relative; }
+  .step-bullets li::before { content: "•"; position: absolute; left: 2px; color: var(--primary, #2563eb); font-weight: 700; }
   .step-bullets li b { color: var(--card-foreground, #0f172a); }
 
-  .slider-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-bottom: 8px;
-  }
+  .slider-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
   .slider-row:last-child { margin-bottom: 0; }
-  .slider-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--card-foreground, #1e293b);
-  }
-  .slider-head span.val {
-    font-family: var(--font-mono, monospace);
-    font-weight: 600;
-    color: var(--primary, #2563eb);
-  }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--primary, #2563eb);
-    cursor: pointer;
-  }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--card-foreground, #1e293b); }
+  .slider-head span.val { font-family: var(--font-mono, monospace); font-weight: 600; color: var(--primary, #2563eb); }
+  input[type="range"] { width: 100%; accent-color: var(--primary, #2563eb); cursor: pointer; }
 
-  .part-box {
-    background: var(--muted, #f1f5f9);
-    border-radius: 7px;
-    padding: 9px 10px;
-    font-size: 12px;
-  }
-  .part-box .p-title {
-    font-weight: 700;
-    color: var(--card-foreground, #0f172a);
-    margin-bottom: 3px;
-  }
-  .part-box .p-detail {
-    color: var(--muted-foreground, #475569);
-    font-size: 11.5px;
-  }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 11px;
-    color: var(--muted-foreground, #64748b);
-  }
+  .part-box { background: var(--muted, #f1f5f9); border-radius: 7px; padding: 9px 10px; font-size: 12px; }
+  .part-box .p-title { font-weight: 700; color: var(--card-foreground, #0f172a); margin-bottom: 3px; }
+  .part-box .p-detail { color: var(--muted-foreground, #475569); font-size: 11.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted-foreground, #64748b); }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-  .nav-row {
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-  }
+  .nav-row { display: flex; gap: 6px; margin-top: 6px; }
   .nav-row .btn { flex: 1; text-align: center; font-weight: 600; }
-
-  #fallback {
-    display: flex;
-    position: absolute;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    color: #f8fafc;
-    padding: 20px;
-    text-align: center;
-  }
 </style>
 
 <script type="importmap">
@@ -340,11 +145,10 @@
 </head>
 <body>
 <div class="app">
-  <!-- Header & Camera Presets -->
   <div class="topbar">
     <div class="title-block">
       <h1>厨房抽拉水龙头 3D 交互安装模型（京东京造 JDJZLT2101 × 汉诺威 MD8 小厨宝）</h1>
-      <p>按你家真实厨房结构建模：双槽单孔 + 右侧冷水三通 + 左后方小厨宝热水穿台接头 + 厨下重锤通道</p>
+      <p>按你家实拍厨房结构建模：双槽单孔 + 右侧冷水三通 + 左后方小厨宝热水穿台接头 + 厨下重锤通道</p>
     </div>
     <div class="view-pills">
       <button class="btn active" data-cam="overview">全局视角</button>
@@ -356,7 +160,6 @@
     </div>
   </div>
 
-  <!-- 6 Installation Steps -->
   <div class="steps-bar" id="stepsBar">
     <button class="step-chip active" data-step="0"><span class="s-num">STEP 0</span><span class="s-name">全景与尺寸核对</span></button>
     <button class="step-chip" data-step="1"><span class="s-num">STEP 1</span><span class="s-name">关角阀拆旧龙头</span></button>
@@ -366,12 +169,11 @@
     <button class="step-chip" data-step="5"><span class="s-num">STEP 5</span><span class="s-name">交互试水与抽拉</span></button>
   </div>
 
-  <!-- Main 3D Stage + Right Control Panel -->
   <div class="main-grid">
     <div class="stage-wrap" id="stageWrap">
-      <canvas id="canvas3d"></canvas>
+      <canvas id="canvas3d" class="stage-canvas"></canvas>
       <div id="labels-layer"></div>
-      <div id="fallback">正在加载 3D 模型。若长时间未显示，请更新微信或使用系统浏览器打开。</div>
+      <div class="engine-badge" id="engineBadge">3D 引擎初始化中...</div>
       <div class="hud-bottom">
         <div class="hud-group">
           <button class="hud-btn on" id="btnXray">X光透视水槽</button>
@@ -380,16 +182,13 @@
           <button class="hud-btn on" id="btnFlow">水流动画</button>
           <button class="hud-btn" id="btnNutAnim">拧紧螺母演示</button>
         </div>
-        <div class="hud-hint">左键旋转 · 滚轮缩放 · 右键平移 · 点击零件看说明</div>
+        <div class="hud-hint">左键/单指旋转 · 滚轮/双指缩放 · 点击零件看说明</div>
       </div>
     </div>
 
     <div class="side-panel">
-      <!-- Current Step Instructions -->
       <div class="card-sec">
-        <div class="sec-title">
-          <span id="stepTitle">STEP 0 · 全景与尺寸核对</span>
-        </div>
+        <div class="sec-title"><span id="stepTitle">STEP 0 · 全景与尺寸核对</span></div>
         <div class="step-desc" id="stepDesc"></div>
         <ul class="step-bullets" id="stepBullets"></ul>
         <div class="nav-row">
@@ -398,7 +197,6 @@
         </div>
       </div>
 
-      <!-- Interactive Faucet Controls -->
       <div class="card-sec">
         <div class="sec-title">实时交互体验（观察厨下管路联动）</div>
         <div class="slider-row">
@@ -410,7 +208,7 @@
           <input type="range" id="pullSlider" min="0" max="36" value="0" />
         </div>
         <div class="slider-row">
-          <div class="slider-head"><span>单柄开关（观察小厨宝启动）</span><span class="val" id="waterVal">热水开</span></div>
+          <div class="slider-head"><span>单柄开关（观察小厨宝启动）</span><span class="val" id="waterVal">纯热水(MD8)</span></div>
           <div style="display:flex;gap:5px;margin-top:2px;">
             <button class="btn" style="flex:1;padding:3px 6px;" data-water="off">关水</button>
             <button class="btn" style="flex:1;padding:3px 6px;" data-water="cold">纯冷水</button>
@@ -419,7 +217,6 @@
         </div>
       </div>
 
-      <!-- Clicked Part Inspector -->
       <div class="card-sec">
         <div class="sec-title">零件参数与避坑提示（点击 3D 模型查看）</div>
         <div class="part-box">
@@ -428,7 +225,6 @@
         </div>
       </div>
 
-      <!-- Color Legend -->
       <div class="legend">
         <span><i class="dot" style="background:#3b82f6"></i>冷水管(蓝/304)</span>
         <span><i class="dot" style="background:#ef4444"></i>热水管(红/小厨宝)</span>
@@ -440,455 +236,104 @@
 </div>
 
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
+// =========================================================
+// SHARED MODEL DATA, STEPS, CAMERA PRESETS & STATE
+// =========================================================
 const stageWrap = document.getElementById('stageWrap');
-const canvas = document.getElementById('canvas3d');
 const labelsLayer = document.getElementById('labels-layer');
-const fallback = document.getElementById('fallback');
+const engineBadge = document.getElementById('engineBadge');
 
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-} catch (e) {
-  fallback.textContent = '浏览器暂不支持 WebGL，无法渲染 3D 场景。';
-  throw e;
-}
+const partMeta = {
+  hole: ['水槽安装孔（国标单孔 Ø33–38mm）', '实测预估约 Ø35mm，新龙头底座外径 45mm 可完全覆盖。安装时把橡胶防水垫压平贴紧台盆。'],
+  spout: ['京东京造 304 抽拉高抛弯管（总高 42.8cm）', '独立 360° 顺滑旋转（下方进水管纹丝不动）+ 35–40cm 抽拉喷枪（气泡/花洒/刀片3种水花）。注意台面上方净高 ≥45cm，不再复装旧外挂净水器。'],
+  handle: ['侧边单柄冷热开关（注意后墙距 ≥ 6cm）', '西班牙赛道陶瓷阀芯，往前拨热水、往后拨冷水。若安装孔距后墙 <5cm，可将手柄略朝右前偏转避开瓷砖。'],
+  lock_nut: ['底部大锁紧螺母 + 垫片（根治打死结核心！）', '老龙头因这里松动导致摆动弯管时带着底座转、拧死下方软管！装新龙头时务必先把两根 80cm 管拧紧底座，再把此螺母彻底拧死。'],
+  blue_pipe: ['蓝色 80cm 304 编织冷水管（标配×1）', '一端拧紧在龙头底部冷水孔，另一端顺滑大圆弧接入右侧主冷水三通 4 分口，严禁硬折成死弯。'],
+  red_pipe: ['红色 80cm 304 编织热水管（标配×1，接小厨宝）', '走自然大圆弧接入左后方小厨宝热水 4 分口。底座锁死后上方转龙头它绝不再打结，确保汉诺威 MD8 流量足、稳定启动。'],
+  cold_valve: ['右侧主冷水角阀 + 三通（国标4分口 G1/2"）', 'STEP 1 第一步先顺时针拧紧关水并放空余水！三通上方接新龙头蓝管，另一路经不锈钢波纹管通向汉诺威 MD8。'],
+  hot_outlet: ['小厨宝热水出口接头（左后方·国标4分口 G1/2"）', '红色 80cm 304 热水管直接拧在此处。自带胶垫，适度拧紧不漏即可，不要缠过多生料带以免滑丝。'],
+  md8: ['汉诺威 MD8 即热式小厨宝（5300W）', '即热式无水箱，完全靠水压与流量触发加热！严禁软管打死结或外挂高水阻净水器。通水测试时把新龙头拨纯热水开最大验证加热。'],
+  md8_cold: ['小厨宝冷水进水波纹管（原有保留）', '从右侧冷水三通引出的不锈钢波纹管，穿台向上给汉诺威 MD8 供冷水，换龙头一般不用拆，可顺手查滤网水垢。'],
+  weight: ['抽拉重力球 / 重锤（防回弹卡死关键！）', '夹在抽拉软管最低 U 形弯偏向喷头侧 10–15cm 处。拉喷头时重锤上移，松手靠重力拉回，下方必留 15×15cm 无遮挡通道！'],
+  drain: ['双槽灰色下水管（避让参考）', '位于双槽下方偏中前，挂重锤时注意避开下水横管，防止重锤上下滑动被挂住。'],
+  bucket: ['厨下红桶/杂物（安装前先挪开）', '实拍视频中厨下右侧杂物较多，装抽拉龙头前务必清空正下方，给重锤留出 15×15cm 垂直空间。']
+};
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+const camPresets = {
+  overview: { pos: [0.54, 0.44, 1.32], target: [0.0, -0.06, 0.02] },
+  undersink: { pos: [0.08, -0.25, 0.92], target: [0.0, -0.28, -0.02] },
+  cold: { pos: [0.48, -0.30, 0.54], target: [0.28, -0.40, -0.04] },
+  hot: { pos: [-0.38, -0.15, 0.56], target: [-0.18, -0.21, -0.05] },
+  weight: { pos: [0.38, -0.35, 0.66], target: [0.02, -0.38, 0.04] },
+  top: { pos: [0.0, 1.15, 0.46], target: [0.0, 0.02, 0.12] }
+};
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#0f172a');
-
-const camera = new THREE.PerspectiveCamera(42, stageWrap.clientWidth / stageWrap.clientHeight, 0.05, 50);
-camera.position.set(0.55, 0.58, 1.38);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-controls.target.set(0, -0.05, 0);
-controls.minDistance = 0.32;
-controls.maxDistance = 3.2;
-
-// Lighting
-scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
-dirLight.position.set(1.5, 2.2, 1.8);
-dirLight.castShadow = true;
-scene.add(dirLight);
-const underLight = new THREE.PointLight(0x93c5fd, 0.9, 3.0);
-underLight.position.set(0, -0.32, 0.45);
-scene.add(underLight);
-const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.45);
-rimLight.position.set(-1.5, 0.8, -1.0);
-scene.add(rimLight);
-
-// Grid floor under cabinet
-const floorGrid = new THREE.GridHelper(1.8, 18, 0x334155, 0x1e293b);
-floorGrid.position.set(0, -0.68, 0);
-scene.add(floorGrid);
-
-// =========================================================
-// COORDINATE SYSTEM: 1 unit = 1 meter, Origin (0, 0, 0) = center of sink faucet mounting hole on deck!
-// X: right (+), left (-)
-// Y: up (+, above sink deck), down (-, inside cabinet)
-// Z: front (+, towards user), back (-, towards tiled wall)
-// =========================================================
-
-const interactiveParts = [];
-function registerPart(obj, id, title, detail) {
-  obj.traverse(child => {
-    if (child.isMesh) {
-      child.userData.partId = id;
-      child.userData.partTitle = title;
-      child.userData.partDetail = detail;
-      interactiveParts.push(child);
-    }
-  });
-}
-
-// Materials
-const matSteel = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.28 });
-const matBrushed304 = new THREE.MeshStandardMaterial({ color: 0xd8dee9, metalness: 0.85, roughness: 0.24 });
-const matSink = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.72, roughness: 0.34, transparent: true, opacity: 0.34, side: THREE.DoubleSide });
-const matCounter = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, transparent: true, opacity: 0.42 });
-const matWall = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
-const matCabinetWood = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.8, transparent: true, opacity: 0.18, side: THREE.DoubleSide });
-const matBrass = new THREE.MeshStandardMaterial({ color: 0xd4a017, metalness: 0.82, roughness: 0.28 });
-const matBluePipe = new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.45, roughness: 0.38 });
-const matRedPipe = new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.45, roughness: 0.38 });
-const matPullHose = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.35, roughness: 0.55 });
-const matWeight = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.2, roughness: 0.7 });
-const matDrain = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 });
-const matCorrugated = new THREE.MeshStandardMaterial({ color: 0xc0c8d2, metalness: 0.82, roughness: 0.35 });
-const matMD8Red = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.35, roughness: 0.3 });
-
-// =========================================================
-// 1. KITCHEN ENVIRONMENT (Countertop, Double Sink, Back Wall, Cabinet Sides)
-// =========================================================
-const envGroup = new THREE.Group();
-scene.add(envGroup);
-
-// Countertop slab around sink (Y = 0 down to -0.025)
-const counterBack = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.022, 0.11), matCounter);
-counterBack.position.set(0, -0.011, -0.035);
-envGroup.add(counterBack);
-
-const counterFront = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.022, 0.06), matCounter);
-counterFront.position.set(0, -0.011, 0.41);
-envGroup.add(counterFront);
-
-// Sink Rim Deck with Ø35mm mounting hole ring at (0,0,0)
-const holeRing = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.004, 14, 32), matBrass);
-holeRing.rotation.x = Math.PI / 2;
-holeRing.position.set(0, 0.001, 0);
-envGroup.add(holeRing);
-registerPart(holeRing, 'hole', '水槽安装孔（国标单孔 Ø33–38mm）', '实测预估约 Ø35mm，新龙头底座外径 45mm 可完全覆盖。安装时需把橡胶防水垫压平贴紧台盆。');
-
-// Left & Right Sink Bowls (Stainless double bowl)
-function createBowl(cx, w, d, h) {
-  const g = new THREE.Group();
-  const bottom = new THREE.Mesh(new THREE.BoxGeometry(w, 0.008, d), matSink);
-  bottom.position.set(cx, -h, 0.19);
-  g.add(bottom);
-  const frontW = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.008), matSink);
-  frontW.position.set(cx, -h/2, 0.19 + d/2);
-  g.add(frontW);
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.008), matSink);
-  backW.position.set(cx, -h/2, 0.19 - d/2);
-  g.add(backW);
-  const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.008, h, d), matSink);
-  leftW.position.set(cx - w/2, -h/2, 0.19);
-  g.add(leftW);
-  const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.008, h, d), matSink);
-  rightW.position.set(cx + w/2, -h/2, 0.19);
-  g.add(rightW);
-  return g;
-}
-const leftBowl = createBowl(-0.215, 0.36, 0.35, 0.21);
-const rightBowl = createBowl(0.215, 0.36, 0.35, 0.21);
-envGroup.add(leftBowl, rightBowl);
-
-// Back tiled wall (Z = -0.09, ~8-9cm behind hole center)
-const backWall = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.35), matWall);
-backWall.position.set(0, 0.02, -0.09);
-envGroup.add(backWall);
-
-// Back cabinet partition wood hint
-const cabBack = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.68), matCabinetWood);
-cabBack.position.set(0, -0.34, -0.088);
-envGroup.add(cabBack);
-const cabRight = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.68), matCabinetWood);
-cabRight.rotation.y = -Math.PI / 2;
-cabRight.position.set(0.46, -0.34, 0.19);
-envGroup.add(cabRight);
-
-// Drain pipes (gray corrugated, below both bowls)
-const drainGroup = new THREE.Group();
-const drainL = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.09, 16), matDrain);
-drainL.position.set(-0.215, -0.255, 0.19);
-const drainR = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.09, 16), matDrain);
-drainR.position.set(0.215, -0.255, 0.19);
-const drainCross = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.44, 14), matDrain);
-drainCross.rotation.z = Math.PI / 2;
-drainCross.position.set(0, -0.295, 0.19);
-const drainDownCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(-0.08, -0.295, 0.19),
-  new THREE.Vector3(-0.14, -0.44, 0.12),
-  new THREE.Vector3(-0.18, -0.66, 0.04)
-]);
-const drainDown = new THREE.Mesh(new THREE.TubeGeometry(drainDownCurve, 24, 0.021, 12, false), matDrain);
-drainGroup.add(drainL, drainR, drainCross, drainDown);
-scene.add(drainGroup);
-registerPart(drainGroup, 'drain', '双槽灰色下水管（避让参考）', '下水管位于水槽下方偏中前位置，挂抽拉重力球时注意避开下水横管，防止重锤上下滑动时被挂住。');
-
-// Red bucket obstacle hint on right-front under sink (from real video!)
-const bucketMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.7, transparent: true, opacity: 0.35 });
-const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.25, 20), bucketMat);
-bucket.position.set(0.28, -0.555, 0.28);
-scene.add(bucket);
-registerPart(bucket, 'bucket', '厨下杂物/红桶（安装前先挪开）', '现场视频显示厨下右侧及下方杂物较多，装抽拉龙头前务必清空龙头正下方，留出至少 15×15cm 无遮挡通道给重锤。');
-
-// =========================================================
-// 2. HANNOVER MD8 INSTANT WATER HEATER (Upper-left wall) + 2 Corrugated Pipes
-// =========================================================
-const md8Group = new THREE.Group();
-const md8Body = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.065), matMD8Red);
-md8Body.position.set(-0.24, 0.38, -0.055);
-const md8Panel = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.065, 0.006), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 }));
-md8Panel.position.set(-0.24, 0.29, -0.02);
-// LED display ring on MD8
-const md8LedMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
-const md8Led = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.003, 10, 24), md8LedMat);
-md8Led.position.set(-0.24, 0.29, -0.016);
-md8Group.add(md8Body, md8Panel, md8Led);
-scene.add(md8Group);
-registerPart(md8Group, 'md8', '汉诺威 MD8 即热式小厨宝（5300W）', '即热式无水箱，完全靠进水流量/水压触发加热！严禁软管打死结、也不建议装高水阻外挂净水器。通水测试时把新龙头拨到纯热水开最大，看屏幕是否立刻亮温加热。');
-
-// Two corrugated pipes passing through deck on left-rear (as seen in real photos!)
-// Pipe A: Cold water going UP to MD8 (from right cold tee -> across under-sink -> up to MD8 right-bottom inlet)
-const md8ColdCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0.36, -0.44, -0.04),  // Right cold tee lower/side branch
-  new THREE.Vector3(0.16, -0.46, -0.06),
-  new THREE.Vector3(-0.08, -0.34, -0.065),
-  new THREE.Vector3(-0.18, -0.10, -0.055),
-  new THREE.Vector3(-0.18, 0.24, -0.055)  // MD8 cold inlet
-]);
-const md8ColdPipe = new THREE.Mesh(new THREE.TubeGeometry(md8ColdCurve, 44, 0.009, 10, false), matCorrugated);
-scene.add(md8ColdPipe);
-registerPart(md8ColdPipe, 'md8_cold', '小厨宝冷水进水波纹管（原有保留）', '从右侧冷水三通引出的不锈钢波纹管，向上穿过台面给汉诺威 MD8 供冷水。更换龙头时一般无需拆这根管，只需顺手检查接口有无水垢堵塞。');
-
-// Pipe B: Hot water coming DOWN from MD8 to under-sink rear G1/2" hot outlet fitting (seen at 00:50 of video!)
-const md8HotDropCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(-0.26, 0.24, -0.055),
-  new THREE.Vector3(-0.26, -0.08, -0.055),
-  new THREE.Vector3(-0.23, -0.16, -0.055)
-]);
-const md8HotDrop = new THREE.Mesh(new THREE.TubeGeometry(md8HotDropCurve, 24, 0.009, 10, false), matCorrugated);
-scene.add(md8HotDrop);
-
-// Under-sink Hot Water Outlet Fitting (G1/2" 4-fen male thread, left-rear)
-const hotOutletGroup = new THREE.Group();
-const hotFitting = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.036, 16), matSteel);
-hotFitting.position.set(-0.23, -0.175, -0.055);
-const hotNutRing = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.014, 6), matBrass);
-hotNutRing.position.set(-0.23, -0.195, -0.055);
-hotOutletGroup.add(hotFitting, hotNutRing);
-scene.add(hotOutletGroup);
-registerPart(hotOutletGroup, 'hot_outlet', '小厨宝热水出口接头（左后方·国标4分口 G1/2"）', '视频 00:48–00:52 实拍位置！红色 80cm 304 编织热水管直接拧在此处。接口自带胶垫，直接拧紧不漏即可，切勿缠过多生料带以免滑丝。');
-
-// Right Cold Water Angle Valve + 3-way Tee (seen at 00:00–00:25 of video!)
-const coldValveGroup = new THREE.Group();
-const valveBody = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.09, 16), matSteel);
-valveBody.position.set(0.36, -0.44, -0.04);
-const valveWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.014, 12), new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.4, roughness: 0.4 }));
-valveWheel.rotation.x = Math.PI / 2;
-valveWheel.position.set(0.36, -0.44, 0.005);
-const teeTopNut = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.018, 6), matSteel);
-teeTopNut.position.set(0.36, -0.39, -0.04);
-coldValveGroup.add(valveBody, valveWheel, teeTopNut);
-scene.add(coldValveGroup);
-registerPart(coldValveGroup, 'cold_valve', '右侧主冷水角阀 + 三通（国标4分口 G1/2"）', 'STEP 1 第一步先顺时针拧紧关闭此角阀（并打开旧龙头放空余水）！三通上方接新龙头蓝色 304 冷水管，另一路通向汉诺威 MD8 小厨宝。');
-
-// =========================================================
-// 3. NEW FAUCET (JD Jingzao JDJZLT2101: 428mm high, 360° independent swivel, pull-out nozzle)
-// =========================================================
-const faucetRoot = new THREE.Group();
-scene.add(faucetRoot);
-
-// Fixed Base Cylinder (locked firmly to sink deck — NEVER rotates!)
-const baseEscutcheon = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.014, 24), matBrushed304);
-baseEscutcheon.position.set(0, 0.007, 0);
-const fixedBody = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.095, 24), matBrushed304);
-fixedBody.position.set(0, 0.06, 0);
-faucetRoot.add(baseEscutcheon, fixedBody);
-
-// Right-side Single Handle Lever (tilts forward/back for hot/cold, opens outward)
-const handlePivot = new THREE.Group();
-handlePivot.position.set(0.022, 0.068, 0);
-const handleHub = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.028, 20), matBrushed304);
-handleHub.rotation.z = Math.PI / 2;
-const handleLever = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.007, 0.092, 16), matBrushed304);
-handleLever.position.set(0.012, 0.045, 0);
-handlePivot.add(handleHub, handleLever);
-faucetRoot.add(handlePivot);
-registerPart(handlePivot, 'handle', '侧边单柄冷热开关（注意后墙距 ≥ 6cm）', '新龙头采用西班牙赛道陶瓷阀芯，往前拨开热水、往后拨开冷水。如果安装孔离后墙瓷砖小于 5cm，装底座时可把整个手柄略微朝右前方旋转一点避免顶墙。');
-
-// Threaded Shank + Brass Lock Nut under sink deck (CRITICAL: fixes hose-twisting bug!)
-const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.075, 20), matBrass);
-shank.position.set(0, -0.042, 0);
-faucetRoot.add(shank);
-
-const lockNutGroup = new THREE.Group();
-lockNutGroup.position.set(0, -0.032, 0);
-const washer = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.005, 24), matSteel);
-washer.position.set(0, 0.012, 0);
-const lockNut = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.023, 0.018, 6), matBrass);
-lockNutGroup.add(washer, lockNut);
-faucetRoot.add(lockNutGroup);
-registerPart(lockNutGroup, 'lock_nut', '底部大锁紧螺母 + 垫片（根治打死结核心！）', '老龙头就是因为这里松动，摆动弯管时带着整个底座转，把下方冷热水管拧成死结！装新龙头时务必先把两根 80cm 进水管拧紧在底座，再把此螺母彻底拧死固定。');
-
-// Swivel Spout Group (rotates 360° independently around Y axis without turning pipes below!)
-const swivelGroup = new THREE.Group();
-swivelGroup.position.set(0, 0.105, 0);
-faucetRoot.add(swivelGroup);
-
-// High-arc gooseneck (total height = 42.8cm above deck!)
-const spoutCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0.0, 0),
-  new THREE.Vector3(0, 0.21, 0),
-  new THREE.Vector3(0, 0.315, 0.055),
-  new THREE.Vector3(0, 0.323, 0.135),
-  new THREE.Vector3(0, 0.275, 0.195),
-  new THREE.Vector3(0, 0.205, 0.215)
-]);
-const spoutMesh = new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 40, 0.0125, 18, false), matBrushed304);
-swivelGroup.add(spoutMesh);
-
-// Pull-out Spray Head + Dynamic Extended Hose
-const nozzleGroup = new THREE.Group();
-nozzleGroup.position.set(0, 0.175, 0.218);
-const nozzleUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.023, 0.068, 22), matBrushed304);
-const nozzleFace = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 22), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }));
-nozzleFace.position.y = -0.036;
-nozzleGroup.add(nozzleUpper, nozzleFace);
-swivelGroup.add(nozzleGroup);
-
-let extendedHoseMesh = null;
-function updateExtendedHose(pullCm) {
-  if (extendedHoseMesh) {
-    swivelGroup.remove(extendedHoseMesh);
-    extendedHoseMesh.geometry.dispose();
-    extendedHoseMesh = null;
+const stepsData = [
+  {
+    title: 'STEP 0 · 全景与尺寸核对', cam: 'overview', xray: true, dims: true, water: 'hot',
+    desc: '按你家实拍照片与厨下视频建立的 3D 空间模型。拖动可 360° 观察上下位置关系。',
+    bullets: [
+      '<b>净高核对</b>：新龙头总高 42.8cm，确认台面到吊柜/挂布留足 ≥45cm',
+      '<b>孔径/后墙</b>：单孔 Ø33–38mm，孔心到后墙瓷砖 ≥6cm',
+      '<b>不复装旧外挂净水器</b>：避免接口不兼容及水阻大导致 MD8 不启动'
+    ]
+  },
+  {
+    title: 'STEP 1 · 关右侧冷水角阀，拆旧龙头', cam: 'cold', xray: true, dims: false, water: 'off',
+    desc: '动手前先断水泄压！右侧柜底就是你家的主冷水角阀和三通。',
+    bullets: [
+      '顺时针拧紧<b>右侧主冷水角阀</b>，打开旧龙头放尽余水',
+      '扳手卸下旧蓝管（右侧三通）和旧红管（左后小厨宝热水口）',
+      '拧松水槽孔底部的旧大螺母，连同旧外挂净水器向上取出'
+    ]
+  },
+  {
+    title: 'STEP 2 · 穿管入孔并锁死底座（根治打死结）', cam: 'undersink', xray: true, dims: false, water: 'off',
+    desc: '先把蓝/红 80cm 304 进水管拧紧在龙头底部，再穿入台盆孔并彻底锁死大螺母。',
+    bullets: [
+      '台面垫好橡胶密封圈，确认单柄朝右侧且前后摆动不顶后墙',
+      '钻到厨下把<b>垫片 + 黄铜锁紧螺母彻底拧死</b>（可点“拧紧螺母演示”）',
+      '锁死后仅上方弯管 360° 独立旋转，<b>下方管子再也不会跟着打死结</b>'
+    ]
+  },
+  {
+    title: 'STEP 3 · 接蓝色冷水管 & 红色小厨宝热水管', cam: 'hot', xray: true, dims: false, water: 'hot',
+    desc: '两根标配 80cm 304 编织管走自然大圆弧，严禁急弯折扁。',
+    bullets: [
+      '<b>蓝管（冷水）</b>→ 接右侧主冷水三通 4 分口',
+      '<b>红管（热水）</b>→ 接左后方汉诺威 MD8 热水穿台 4 分口',
+      '国标 4 分活接自带密封胶垫，适度拧紧不漏即可，<b>别乱缠过厚生料带</b>'
+    ]
+  },
+  {
+    title: 'STEP 4 · 对接抽拉软管 & 挂上重力球', cam: 'weight', xray: true, dims: true, water: 'off',
+    desc: '插紧抽拉软管快接头，把黑色重力球夹在 U 形弯最低处偏向喷头侧 10–15cm。',
+    bullets: [
+      '把厨下红桶和杂物往两侧挪开，留出<b>绿色 15×15cm 无遮挡通道</b>',
+      '确保重锤不碰下水灰管、不卡编织管',
+      '现在可拖动右侧「抽拉喷头」滑块，看重锤怎么垂直上下移动'
+    ]
+  },
+  {
+    title: 'STEP 5 · 通水测漏 & 验证小厨宝启动', cam: 'overview', xray: true, dims: false, water: 'hot',
+    desc: '缓缓拧开右侧冷水角阀，检查接口无渗水，再实测热水和小厨宝联动。',
+    bullets: [
+      '手柄拨到<b>纯热水开最大</b>，观察汉诺威 MD8 是否立刻亮温出热水',
+      '左右摆动切换双槽、拉出喷头试 3 种水花，确认回弹顺滑不卡顿',
+      '观察 5 分钟，用纸巾擦拭右侧三通和左后热水口确认干爽无渗漏'
+    ]
   }
-  const d = pullCm / 100; // meters
-  nozzleGroup.position.set(0, 0.175 - d * 0.42, 0.218 + d * 0.55);
-  nozzleGroup.rotation.x = d * 0.75;
-  if (d > 0.005) {
-    const c = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.205, 0.215),
-      new THREE.Vector3(0, 0.19 - d * 0.12, 0.218 + d * 0.22),
-      new THREE.Vector3(0, 0.19 - d * 0.42, 0.218 + d * 0.53)
-    ]);
-    extendedHoseMesh = new THREE.Mesh(new THREE.TubeGeometry(c, 20, 0.0075, 12, false), matPullHose);
-    swivelGroup.add(extendedHoseMesh);
-  }
-}
-registerPart(swivelGroup, 'spout', '京东京造 304 抽拉高抛弯管（总高 42.8cm）', '独立 360° 顺滑旋转（下方进水管纹丝不动）+ 35–40cm 抽拉喷枪（气泡/花洒/刀片3种水花）。注意确认水槽上方净高 ≥ 45cm，且不要再装旧外挂净水器。');
+];
 
-// =========================================================
-// 4. UNDER-SINK 80cm 304 BRAIDED PIPES (Cold Blue + Hot Red) — FIXED!
-// =========================================================
-// Blue Cold Supply Pipe (80cm 304 PEX) -> from faucet center base (-0.075) smoothly curving to Right Cold Tee (0.36, -0.39, -0.04)
-const bluePipeCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0.010, -0.075, -0.004),
-  new THREE.Vector3(0.055, -0.22, -0.025),
-  new THREE.Vector3(0.18, -0.34, -0.045),
-  new THREE.Vector3(0.32, -0.35, -0.04),
-  new THREE.Vector3(0.36, -0.39, -0.04)
-]);
-const bluePipeMesh = new THREE.Mesh(new THREE.TubeGeometry(bluePipeCurve, 44, 0.0075, 12, false), matBluePipe);
-scene.add(bluePipeMesh);
-registerPart(bluePipeMesh, 'blue_pipe', '蓝色 80cm 304 编织冷水管（标配×1）', '一端拧紧在龙头底部冷水孔，另一端顺滑大圆弧接入右侧冷水三通 4 分口。80cm 长度充裕，严禁硬折成 90° 死弯。');
-
-// Red Hot Supply Pipe (80cm 304 PEX) -> from faucet center base smoothly curving to Left-Rear MD8 Hot Outlet (-0.23, -0.195, -0.055)
-const redPipeCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(-0.010, -0.075, -0.004),
-  new THREE.Vector3(-0.055, -0.23, -0.025),
-  new THREE.Vector3(-0.16, -0.30, -0.05),
-  new THREE.Vector3(-0.23, -0.26, -0.055),
-  new THREE.Vector3(-0.23, -0.195, -0.055)
-]);
-const redPipeMesh = new THREE.Mesh(new THREE.TubeGeometry(redPipeCurve, 44, 0.0075, 12, false), matRedPipe);
-scene.add(redPipeMesh);
-registerPart(redPipeMesh, 'red_pipe', '红色 80cm 304 编织热水管（标配×1，接小厨宝）', '走自然 U 形大圆弧接入左后方小厨宝热水 4 分口。因底部螺母已锁死，上方转龙头时这根管绝对不会再打死结，确保汉诺威 MD8 水流顺畅！');
-
-// =========================================================
-// 5. UNDER-SINK PULL-OUT HOSE U-LOOP + GRAVITY WEIGHT (DYNAMIC!) + SAFE ZONE
-// =========================================================
-const weightGroup = new THREE.Group();
-const weightCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.068, 22), matWeight);
-const weightBand = new THREE.Mesh(new THREE.CylinderGeometry(0.0255, 0.0255, 0.012, 22), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 }));
-weightGroup.add(weightCyl, weightBand);
-scene.add(weightGroup);
-registerPart(weightGroup, 'weight', '抽拉重力球 / 重锤（防回弹卡死关键！）', '卡扣夹在抽拉软管最低 U 形弯偏向喷头那侧约 10–15cm 处。拉喷头时重锤上移，松手靠重力拉回。下方必须留出 15×15cm 无遮挡垂直通道！');
-
-let pullLoopMesh = null;
-function updatePullLoop(pullCm) {
-  if (pullLoopMesh) {
-    scene.remove(pullLoopMesh);
-    pullLoopMesh.geometry.dispose();
-  }
-  const d = pullCm / 100; // 0 .. 0.36m
-  const bottomY = -0.56 + d * 0.65; // U-loop rises as nozzle is pulled out
-  const c = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.0, -0.075, 0.012),       // Down from faucet body
-    new THREE.Vector3(0.02, bottomY + 0.16, 0.045),
-    new THREE.Vector3(0.04, bottomY, 0.055),     // Bottom of U-loop
-    new THREE.Vector3(-0.03, bottomY + 0.04, 0.03),
-    new THREE.Vector3(-0.025, -0.14, 0.018),     // Quick-connect outlet on faucet shank
-    new THREE.Vector3(0.0, -0.075, 0.008)
-  ]);
-  pullLoopMesh = new THREE.Mesh(new THREE.TubeGeometry(c, 42, 0.0068, 12, false), matPullHose);
-  scene.add(pullLoopMesh);
-  // Place gravity weight near the rising side of the U-loop
-  weightGroup.position.set(0.036, Math.min(-0.18, bottomY + 0.08), 0.052);
-}
-updatePullLoop(0);
-
-// Green translucent Safe Clearance Zone (15x15cm vertical corridor for gravity weight)
-const safeZoneGeo = new THREE.BoxGeometry(0.15, 0.44, 0.15);
-const safeZoneMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.14, depthWrite: false });
-const safeZone = new THREE.Mesh(safeZoneGeo, safeZoneMat);
-safeZone.position.set(0.015, -0.37, 0.045);
-const safeWire = new THREE.LineSegments(new THREE.EdgesGeometry(safeZoneGeo), new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.7 }));
-safeZone.add(safeWire);
-scene.add(safeZone);
-
-// =========================================================
-// 6. 3D DIMENSION RULERS (Height 42.8cm, Rear Wall >=6cm, Safe Corridor 15x15cm)
-// =========================================================
-const dimsGroup = new THREE.Group();
-scene.add(dimsGroup);
-
-function addDimLine(p1, p2, colorHex) {
-  const geo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
-  const mat = new THREE.LineBasicMaterial({ color: colorHex });
-  dimsGroup.add(new THREE.Line(geo, mat));
-  const dotGeo = new THREE.SphereGeometry(0.006, 8, 8);
-  const dotMat = new THREE.MeshBasicMaterial({ color: colorHex });
-  const d1 = new THREE.Mesh(dotGeo, dotMat); d1.position.copy(p1);
-  const d2 = new THREE.Mesh(dotGeo, dotMat); d2.position.copy(p2);
-  dimsGroup.add(d1, d2);
-}
-// Total height 42.8cm (0 -> 0.428)
-addDimLine(new THREE.Vector3(0.13, 0, 0), new THREE.Vector3(0.13, 0.428, 0), 0xfbbf24);
-// Rear clearance hole -> back wall (0 -> -0.09)
-addDimLine(new THREE.Vector3(0, 0.025, 0), new THREE.Vector3(0, 0.025, -0.09), 0x38bdf8);
-// Weight corridor width 15cm
-addDimLine(new THREE.Vector3(-0.06, -0.60, 0.12), new THREE.Vector3(0.09, -0.60, 0.12), 0x10b981);
-
-// =========================================================
-// 7. ANIMATED WATER FLOW PARTICLES (Cold + Hot loop + Nozzle spray)
-// =========================================================
-const flowGroup = new THREE.Group();
-scene.add(flowGroup);
-
-const coldParticles = [];
-const hotParticles = [];
-const md8ColdParticles = [];
-const pGeo = new THREE.SphereGeometry(0.0085, 8, 8);
-const pBlueMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa });
-const pRedMat = new THREE.MeshBasicMaterial({ color: 0xf87171 });
-
-for (let i = 0; i < 10; i++) {
-  const b = new THREE.Mesh(pGeo, pBlueMat); b.userData.t = i / 10; flowGroup.add(b); coldParticles.push(b);
-  const r = new THREE.Mesh(pGeo, pRedMat); r.userData.t = i / 10; flowGroup.add(r); hotParticles.push(r);
-  const m = new THREE.Mesh(pGeo, pBlueMat); m.userData.t = i / 10; flowGroup.add(m); md8ColdParticles.push(m);
-}
-// Water stream coming out of nozzle
-const streamMat = new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.65 });
-const streamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.013, 0.24, 12), streamMat);
-streamMesh.position.set(0, -0.155, 0);
-nozzleGroup.add(streamMesh);
-
-// =========================================================
-// 8. 3D FLOATING HTML LABELS
-// =========================================================
 const labelDefs = [
-  { id: 'l_spout', text: '新龙头 42.8cm (360°旋转)', pos: new THREE.Vector3(0.04, 0.44, 0.08), cls: '' },
-  { id: 'l_nut', text: '① 底座锁紧螺母(必锁死)', pos: new THREE.Vector3(0.04, -0.04, 0.02), cls: 'warn' },
-  { id: 'l_cold', text: '蓝管(80cm 304)→冷水三通', pos: new THREE.Vector3(0.24, -0.32, -0.02), cls: 'cold' },
-  { id: 'l_valve', text: '右侧主冷水角阀(4分口)', pos: new THREE.Vector3(0.39, -0.45, 0.02), cls: 'cold' },
-  { id: 'l_hot', text: '红管(80cm 304)→小厨宝热水', pos: new THREE.Vector3(-0.18, -0.29, -0.02), cls: 'hot' },
-  { id: 'l_hotout', text: '左后小厨宝热水出口(4分口)', pos: new THREE.Vector3(-0.26, -0.16, -0.02), cls: 'hot' },
-  { id: 'l_md8', text: '汉诺威 MD8 小厨宝(5300W)', pos: new THREE.Vector3(-0.24, 0.54, -0.02), cls: 'hot' },
-  { id: 'l_weight', text: '重力球(留15×15cm通道)', pos: new THREE.Vector3(0.06, -0.49, 0.09), cls: 'ok' }
+  { text: '新龙头 42.8cm (360°旋转)', pos: [0.04, 0.44, 0.08], cls: '' },
+  { text: '① 底座锁紧螺母(必锁死)', pos: [0.05, -0.04, 0.03], cls: 'warn' },
+  { text: '蓝管(80cm 304)→冷水三通', pos: [0.24, -0.32, -0.02], cls: 'cold' },
+  { text: '右侧主冷水角阀(4分口)', pos: [0.39, -0.46, 0.02], cls: 'cold' },
+  { text: '红管(80cm 304)→小厨宝热水', pos: [-0.18, -0.29, -0.02], cls: 'hot' },
+  { text: '左后小厨宝热水出口(4分口)', pos: [-0.26, -0.15, -0.02], cls: 'hot' },
+  { text: '汉诺威 MD8 小厨宝(5300W)', pos: [-0.24, 0.54, -0.02], cls: 'hot' },
+  { text: '重力球(留15×15cm通道)', pos: [0.06, -0.49, 0.09], cls: 'ok' }
 ];
 const labelEls = labelDefs.map(def => {
   const el = document.createElement('div');
@@ -898,328 +343,785 @@ const labelEls = labelDefs.map(def => {
   return { ...def, el };
 });
 
-// =========================================================
-// 9. CAMERA PRESETS & 6 INSTALLATION STEPS
-// =========================================================
-const camPresets = {
-  overview: { pos: [0.52, 0.45, 1.32], target: [0.0, -0.06, 0.02] },
-  undersink: { pos: [0.08, -0.26, 0.92], target: [0.0, -0.28, -0.02] },
-  cold: { pos: [0.46, -0.32, 0.52], target: [0.30, -0.40, -0.04] },
-  hot: { pos: [-0.36, -0.16, 0.54], target: [-0.18, -0.21, -0.05] },
-  weight: { pos: [0.36, -0.36, 0.64], target: [0.02, -0.38, 0.04] },
-  top: { pos: [0.0, 1.15, 0.45], target: [0.0, 0.02, 0.12] }
+const state = {
+  step: 0,
+  xray: true,
+  labels: true,
+  dims: true,
+  flow: true,
+  water: 'hot',
+  rotDeg: 0,
+  pullCm: 0,
+  nutAnimTimer: 0
 };
 
-const stepsData = [
-  {
-    title: 'STEP 0 · 全景与尺寸核对',
-    cam: 'overview', xray: true, dims: true, water: 'hot',
-    desc: '按你家现场照片与厨下视频建立的 3D 空间模型。拖动可 360° 观察上下空间关系。',
-    bullets: [
-      '<b>净高核对</b>：新龙头总高 42.8cm，确认台面到吊柜/挂布留足 ≥45cm',
-      '<b>孔径/后墙</b>：单孔 Ø33–38mm，孔心到后墙瓷砖 ≥6cm',
-      '<b>不再复装旧外挂净水器</b>：避免抽拉口不兼容和增大水阻影响 MD8 启动'
-    ]
-  },
-  {
-    title: 'STEP 1 · 关右侧冷水角阀，拆旧龙头',
-    cam: 'cold', xray: true, dims: false, water: 'off',
-    desc: '动手前先断水泄压！右侧柜底就是你家的主冷水角阀和三通。',
-    bullets: [
-      '顺时针拧紧<b>右侧主冷水角阀</b>，打开旧龙头放尽余水',
-      '用扳手卸下旧蓝管（右侧三通）和旧红管（左后小厨宝热水口）',
-      '拧松水槽孔底部的旧大螺母，连同旧外挂净水器一并向上取出'
-    ]
-  },
-  {
-    title: 'STEP 2 · 穿管入孔并锁死底座（根治打死结）',
-    cam: 'undersink', xray: true, dims: false, water: 'off',
-    desc: '先把蓝/红 80cm 304 进水管拧紧在龙头底部，再穿入台盆孔并彻底锁死大螺母。',
-    bullets: [
-      '台面垫好橡胶密封圈，确认单柄朝右侧且前后摆动不顶后墙',
-      '钻到厨下把<b>垫片 + 黄铜锁紧螺母彻底拧死</b>（可点左下角“拧紧螺母演示”）',
-      '锁死后只有上方弯管 360° 独立旋转，<b>下方管子再也不会跟着拧麻花</b>'
-    ]
-  },
-  {
-    title: 'STEP 3 · 接蓝色冷水管 & 红色小厨宝热水管',
-    cam: 'hot', xray: true, dims: false, water: 'hot',
-    desc: '两根标配 80cm 304 编织管走自然大圆弧，严禁急弯折扁。',
-    bullets: [
-      '<b>蓝管（冷水）</b>→ 接右侧主冷水三通的 4 分口',
-      '<b>红管（热水）</b>→ 接左后方汉诺威 MD8 热水穿台 4 分口',
-      '国标 4 分活接自带密封胶垫，适度拧紧不漏即可，<b>不要乱缠过厚生料带</b>'
-    ]
-  },
-  {
-    title: 'STEP 4 · 对接抽拉软管 & 挂上重力球',
-    cam: 'weight', xray: true, dims: true, water: 'off',
-    desc: '插紧抽拉软管快接头，把黑色重力球夹在 U 形弯最低处偏向喷头侧 10–15cm。',
-    bullets: [
-      '把厨下红桶和杂物往两侧挪开，留出<b>绿色 15×15cm 无遮挡通道</b>',
-      '确保重锤不碰下水灰管、不卡编织管',
-      '现在可拖动右侧「抽拉喷头」滑块，看重锤怎么垂直上下移动'
-    ]
-  },
-  {
-    title: 'STEP 5 · 通水测漏 & 验证小厨宝启动',
-    cam: 'overview', xray: true, dims: false, water: 'hot',
-    desc: '缓缓拧开右侧冷水角阀，检查各接口无渗水，再实测热水和小厨宝联动。',
-    bullets: [
-      '手柄拨到<b>纯热水开到最大</b>，观察汉诺威 MD8 是否立刻亮温出热水',
-      '左右摆动切换双槽、拉出喷头试 3 种水花，确认回弹顺滑不卡顿',
-      '观察 5 分钟，用手纸擦拭右侧三通和左后热水口确认干爽无渗漏'
-    ]
-  }
-];
+let engineApi = null;
 
-let camGoal = null;
-function flyTo(presetKey) {
-  const p = camPresets[presetKey];
-  if (!p) return;
-  camGoal = {
-    pos: new THREE.Vector3(...p.pos),
-    target: new THREE.Vector3(...p.target)
-  };
-  document.querySelectorAll('.view-pills .btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.cam === presetKey);
-  });
+function showPart(id) {
+  const m = partMeta[id];
+  if (!m) return;
+  document.getElementById('partTitle').textContent = m[0];
+  document.getElementById('partDetail').textContent = m[1];
 }
 
-let currentStep = 0;
-let waterMode = 'hot';
-let showFlow = true;
-let nutAnimTimer = 0;
-
 function setWaterMode(mode) {
-  waterMode = mode;
+  state.water = mode;
   document.querySelectorAll('[data-water]').forEach(b => b.classList.toggle('active', b.dataset.water === mode));
-  const mapTxt = { off: '关水', cold: '纯冷水', hot: '纯热水(MD8)' };
-  document.getElementById('waterVal').textContent = mapTxt[mode];
-  // Tilt handle lever & light up MD8
-  if (mode === 'off') {
-    handlePivot.rotation.z = 0;
-    handlePivot.rotation.x = 0;
-    streamMesh.visible = false;
-    md8LedMat.color.setHex(0x334155);
-  } else if (mode === 'cold') {
-    handlePivot.rotation.z = -0.32;
-    handlePivot.rotation.x = -0.32;
-    streamMesh.visible = true;
-    streamMat.color.setHex(0x60a5fa);
-    md8LedMat.color.setHex(0x334155);
-  } else {
-    handlePivot.rotation.z = -0.32;
-    handlePivot.rotation.x = 0.35;
-    streamMesh.visible = true;
-    streamMat.color.setHex(0xfb923c);
-    md8LedMat.color.setHex(0xf97316);
-  }
+  document.getElementById('waterVal').textContent = { off: '关水', cold: '纯冷水', hot: '纯热水(MD8)' }[mode];
+  if (engineApi) engineApi.syncState();
 }
 
 function applyStep(idx) {
-  currentStep = Math.max(0, Math.min(stepsData.length - 1, idx));
-  const s = stepsData[currentStep];
+  state.step = Math.max(0, Math.min(stepsData.length - 1, idx));
+  const s = stepsData[state.step];
   document.getElementById('stepTitle').textContent = s.title;
   document.getElementById('stepDesc').textContent = s.desc;
   document.getElementById('stepBullets').innerHTML = s.bullets.map(b => `<li>${b}</li>`).join('');
-  document.querySelectorAll('.step-chip').forEach(c => c.classList.toggle('active', Number(c.dataset.step) === currentStep));
-  document.getElementById('prevStep').disabled = currentStep === 0;
-  document.getElementById('nextStep').disabled = currentStep === stepsData.length - 1;
+  document.querySelectorAll('.step-chip').forEach(c => c.classList.toggle('active', Number(c.dataset.step) === state.step));
+  document.getElementById('prevStep').disabled = state.step === 0;
+  document.getElementById('nextStep').disabled = state.step === stepsData.length - 1;
 
-  flyTo(s.cam);
-  setXray(s.xray);
-  dimsGroup.visible = s.dims;
-  document.getElementById('btnDims').classList.toggle('on', s.dims);
+  state.xray = s.xray;
+  state.dims = s.dims;
+  document.getElementById('btnXray').classList.toggle('on', state.xray);
+  document.getElementById('btnDims').classList.toggle('on', state.dims);
   setWaterMode(s.water);
+  if (state.step === 2) state.nutAnimTimer = 2.6;
 
-  if (currentStep === 2) nutAnimTimer = 2.4;
-  safeZone.visible = (currentStep === 0 || currentStep === 4 || currentStep === 5);
+  document.querySelectorAll('.view-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.cam === s.cam));
+  if (engineApi) {
+    engineApi.flyTo(s.cam);
+    engineApi.syncState();
+  }
 }
 
-// =========================================================
-// 10. UI EVENT BINDINGS
-// =========================================================
-function setXray(on) {
-  matSink.opacity = on ? 0.30 : 0.96;
-  matCounter.opacity = on ? 0.36 : 0.95;
-  document.getElementById('btnXray').classList.toggle('on', on);
-}
-
+// Bind UI events once (engine-agnostic!)
 document.querySelectorAll('.view-pills .btn').forEach(btn => {
-  btn.addEventListener('click', () => flyTo(btn.dataset.cam));
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.view-pills .btn').forEach(b => b.classList.toggle('active', b === btn));
+    if (engineApi) engineApi.flyTo(btn.dataset.cam);
+  });
 });
-document.querySelectorAll('.step-chip').forEach(chip => {
-  chip.addEventListener('click', () => applyStep(Number(chip.dataset.step)));
+document.querySelectorAll('.step-chip').forEach(chip => chip.addEventListener('click', () => applyStep(Number(chip.dataset.step))));
+document.getElementById('prevStep').addEventListener('click', () => applyStep(state.step - 1));
+document.getElementById('nextStep').addEventListener('click', () => applyStep(state.step + 1));
+document.getElementById('btnXray').addEventListener('click', () => {
+  state.xray = !state.xray;
+  document.getElementById('btnXray').classList.toggle('on', state.xray);
+  if (engineApi) engineApi.syncState();
 });
-document.getElementById('prevStep').addEventListener('click', () => applyStep(currentStep - 1));
-document.getElementById('nextStep').addEventListener('click', () => applyStep(currentStep + 1));
-
-let xrayOn = true;
-document.getElementById('btnXray').addEventListener('click', () => { xrayOn = !xrayOn; setXray(xrayOn); });
-
-let labelsOn = true;
 document.getElementById('btnLabels').addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsLayer.style.display = labelsOn ? 'block' : 'none';
-  document.getElementById('btnLabels').classList.toggle('on', labelsOn);
+  state.labels = !state.labels;
+  labelsLayer.style.display = state.labels ? 'block' : 'none';
+  document.getElementById('btnLabels').classList.toggle('on', state.labels);
 });
-
 document.getElementById('btnDims').addEventListener('click', () => {
-  dimsGroup.visible = !dimsGroup.visible;
-  document.getElementById('btnDims').classList.toggle('on', dimsGroup.visible);
+  state.dims = !state.dims;
+  document.getElementById('btnDims').classList.toggle('on', state.dims);
+  if (engineApi) engineApi.syncState();
 });
-
 document.getElementById('btnFlow').addEventListener('click', () => {
-  showFlow = !showFlow;
-  flowGroup.visible = showFlow;
-  document.getElementById('btnFlow').classList.toggle('on', showFlow);
+  state.flow = !state.flow;
+  document.getElementById('btnFlow').classList.toggle('on', state.flow);
+  if (engineApi) engineApi.syncState();
 });
-
 document.getElementById('btnNutAnim').addEventListener('click', () => {
-  flyTo('undersink');
-  nutAnimTimer = 2.6;
+  state.nutAnimTimer = 2.6;
+  if (engineApi) engineApi.flyTo('undersink');
 });
-
 document.getElementById('rotSlider').addEventListener('input', e => {
-  const deg = Number(e.target.value);
-  document.getElementById('rotVal').textContent = deg + '°';
-  swivelGroup.rotation.y = THREE.MathUtils.degToRad(deg);
+  state.rotDeg = Number(e.target.value);
+  document.getElementById('rotVal').textContent = state.rotDeg + '°';
+  if (engineApi) engineApi.syncState();
 });
-
 document.getElementById('pullSlider').addEventListener('input', e => {
-  const cm = Number(e.target.value);
-  document.getElementById('pullVal').textContent = cm + ' cm';
-  updateExtendedHose(cm);
-  updatePullLoop(cm);
+  state.pullCm = Number(e.target.value);
+  document.getElementById('pullVal').textContent = state.pullCm + ' cm';
+  if (engineApi) engineApi.syncState();
 });
+document.querySelectorAll('[data-water]').forEach(btn => btn.addEventListener('click', () => setWaterMode(btn.dataset.water)));
 
-document.querySelectorAll('[data-water]').forEach(btn => {
-  btn.addEventListener('click', () => setWaterMode(btn.dataset.water));
-});
+// =========================================================
+// ENGINE A: THREE.JS WEBGL RENDERER (Preferred when WebGL available)
+// =========================================================
+async function tryStartThreeWebGL() {
+  const canvas = document.getElementById('canvas3d');
+  // Quick probe without creating broken context on canvas
+  const probe = document.createElement('canvas');
+  const gl = probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl');
+  if (!gl) throw new Error('WebGL unavailable');
 
-// Raycaster for clicking 3D parts
-const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
-let downPos = { x: 0, y: 0 };
-let selectedMesh = null;
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
 
-canvas.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY }; camGoal = null; });
-canvas.addEventListener('pointerup', e => {
-  if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
-  const rect = canvas.getBoundingClientRect();
-  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(interactiveParts, false);
-  if (hits.length > 0) {
-    const hit = hits[0].object;
-    document.getElementById('partTitle').textContent = hit.userData.partTitle;
-    document.getElementById('partDetail').textContent = hit.userData.partDetail;
-    selectedMesh = hit;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0f172a');
+  const camera = new THREE.PerspectiveCamera(42, stageWrap.clientWidth / stageWrap.clientHeight, 0.05, 50);
+  camera.position.set(...camPresets.overview.pos);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.target.set(...camPresets.overview.target);
+  controls.minDistance = 0.32;
+  controls.maxDistance = 3.2;
+
+  scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.25); dirLight.position.set(1.5, 2.2, 1.8); scene.add(dirLight);
+  const underLight = new THREE.PointLight(0x93c5fd, 0.9, 3.0); underLight.position.set(0, -0.32, 0.45); scene.add(underLight);
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.45); rimLight.position.set(-1.5, 0.8, -1.0); scene.add(rimLight);
+
+  const floorGrid = new THREE.GridHelper(1.8, 18, 0x334155, 0x1e293b);
+  floorGrid.position.set(0, -0.68, 0);
+  scene.add(floorGrid);
+
+  const interactiveParts = [];
+  function reg(obj, id) {
+    obj.traverse(c => { if (c.isMesh) { c.userData.partId = id; interactiveParts.push(c); } });
   }
-});
 
-// Resize handler
-function handleResize() {
-  const w = stageWrap.clientWidth;
-  const h = stageWrap.clientHeight;
-  if (w > 0 && h > 0) {
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+  const matSteel = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.28 });
+  const matBrushed304 = new THREE.MeshStandardMaterial({ color: 0xd8dee9, metalness: 0.85, roughness: 0.24 });
+  const matSink = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.72, roughness: 0.34, transparent: true, opacity: 0.30, side: THREE.DoubleSide });
+  const matCounter = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, transparent: true, opacity: 0.36 });
+  const matWall = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
+  const matCab = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.8, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
+  const matBrass = new THREE.MeshStandardMaterial({ color: 0xd4a017, metalness: 0.82, roughness: 0.28 });
+  const matBlue = new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.45, roughness: 0.38 });
+  const matRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.45, roughness: 0.38 });
+  const matHose = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.35, roughness: 0.55 });
+  const matWeight = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.2, roughness: 0.7 });
+  const matDrain = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 });
+  const matCorr = new THREE.MeshStandardMaterial({ color: 0xc0c8d2, metalness: 0.82, roughness: 0.35 });
+  const matMD8 = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.35, roughness: 0.3 });
+
+  // Counter & Bowls
+  const cBack = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.022, 0.11), matCounter); cBack.position.set(0, -0.011, -0.035); scene.add(cBack);
+  const cFront = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.022, 0.06), matCounter); cFront.position.set(0, -0.011, 0.41); scene.add(cFront);
+  const holeRing = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.004, 14, 32), matBrass); holeRing.rotation.x = Math.PI / 2; holeRing.position.set(0, 0.001, 0); scene.add(holeRing); reg(holeRing, 'hole');
+  function mkBowl(cx) {
+    const g = new THREE.Group(); const w = 0.36, d = 0.35, h = 0.21;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.008, d), matSink); b.position.set(cx, -h, 0.19);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.008), matSink); f.position.set(cx, -h/2, 0.19 + d/2);
+    const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.008), matSink); k.position.set(cx, -h/2, 0.19 - d/2);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(0.008, h, d), matSink); l.position.set(cx - w/2, -h/2, 0.19);
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.008, h, d), matSink); r.position.set(cx + w/2, -h/2, 0.19);
+    g.add(b, f, k, l, r); return g;
   }
-}
-new ResizeObserver(handleResize).observe(stageWrap);
-handleResize();
+  scene.add(mkBowl(-0.215), mkBowl(0.215));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.35), matWall); wall.position.set(0, 0.02, -0.09); scene.add(wall);
+  const cabBack = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.68), matCab); cabBack.position.set(0, -0.34, -0.088); scene.add(cabBack);
+  const cabRight = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.68), matCab); cabRight.rotation.y = -Math.PI/2; cabRight.position.set(0.46, -0.34, 0.19); scene.add(cabRight);
 
-// Init Step 0
-applyStep(0);
+  // Drain & Red Bucket
+  const drainG = new THREE.Group();
+  const dL = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.09, 16), matDrain); dL.position.set(-0.215, -0.255, 0.19);
+  const dR = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.09, 16), matDrain); dR.position.set(0.215, -0.255, 0.19);
+  const dC = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.44, 14), matDrain); dC.rotation.z = Math.PI/2; dC.position.set(0, -0.295, 0.19);
+  const dDown = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.08,-0.295,0.19),new THREE.Vector3(-0.14,-0.44,0.12),new THREE.Vector3(-0.18,-0.66,0.04)]), 20, 0.021, 10, false), matDrain);
+  drainG.add(dL, dR, dC, dDown); scene.add(drainG); reg(drainG, 'drain');
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.25, 20), new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.7, transparent: true, opacity: 0.35 }));
+  bucket.position.set(0.28, -0.555, 0.28); scene.add(bucket); reg(bucket, 'bucket');
 
-// Animation loop
-const clock = new THREE.Clock();
-const tmpVec = new THREE.Vector3();
+  // MD8 + Pipes
+  const md8G = new THREE.Group();
+  const md8B = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.065), matMD8); md8B.position.set(-0.24, 0.38, -0.055);
+  const md8P = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.065, 0.006), new THREE.MeshStandardMaterial({ color: 0x0f172a })); md8P.position.set(-0.24, 0.29, -0.02);
+  const md8LedMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+  const md8Led = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.003, 10, 24), md8LedMat); md8Led.position.set(-0.24, 0.29, -0.016);
+  md8G.add(md8B, md8P, md8Led); scene.add(md8G); reg(md8G, 'md8');
 
-function animate() {
-  requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const md8ColdCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.36,-0.44,-0.04),new THREE.Vector3(0.16,-0.46,-0.06),new THREE.Vector3(-0.08,-0.34,-0.065),new THREE.Vector3(-0.18,-0.10,-0.055),new THREE.Vector3(-0.18,0.24,-0.055)]);
+  const md8ColdP = new THREE.Mesh(new THREE.TubeGeometry(md8ColdCurve, 40, 0.009, 10, false), matCorr); scene.add(md8ColdP); reg(md8ColdP, 'md8_cold');
+  const md8HotDrop = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.26,0.24,-0.055),new THREE.Vector3(-0.26,-0.08,-0.055),new THREE.Vector3(-0.23,-0.16,-0.055)]), 20, 0.009, 10, false), matCorr); scene.add(md8HotDrop);
 
-  // Smooth camera transition
-  if (camGoal) {
-    camera.position.lerp(camGoal.pos, 0.09);
-    controls.target.lerp(camGoal.target, 0.09);
-    if (camera.position.distanceTo(camGoal.pos) < 0.008 && controls.target.distanceTo(camGoal.target) < 0.008) {
-      camGoal = null;
+  const hotOutG = new THREE.Group();
+  const hF = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.036, 16), matSteel); hF.position.set(-0.23, -0.175, -0.055);
+  const hN = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.014, 6), matBrass); hN.position.set(-0.23, -0.195, -0.055);
+  hotOutG.add(hF, hN); scene.add(hotOutG); reg(hotOutG, 'hot_outlet');
+
+  const coldVG = new THREE.Group();
+  const vB = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.09, 16), matSteel); vB.position.set(0.36, -0.44, -0.04);
+  const vW = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.014, 12), new THREE.MeshStandardMaterial({ color: 0x3b82f6 })); vW.rotation.x = Math.PI/2; vW.position.set(0.36, -0.44, 0.005);
+  const vT = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.018, 6), matSteel); vT.position.set(0.36, -0.39, -0.04);
+  coldVG.add(vB, vW, vT); scene.add(coldVG); reg(coldVG, 'cold_valve');
+
+  // Faucet
+  const baseE = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.014, 24), matBrushed304); baseE.position.set(0, 0.007, 0);
+  const bodyF = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.095, 24), matBrushed304); bodyF.position.set(0, 0.06, 0);
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.075, 20), matBrass); shank.position.set(0, -0.042, 0);
+  scene.add(baseE, bodyF, shank);
+
+  const handlePivot = new THREE.Group(); handlePivot.position.set(0.022, 0.068, 0);
+  const hHub = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.028, 20), matBrushed304); hHub.rotation.z = Math.PI/2;
+  const hLev = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.007, 0.092, 16), matBrushed304); hLev.position.set(0.012, 0.045, 0);
+  handlePivot.add(hHub, hLev); scene.add(handlePivot); reg(handlePivot, 'handle');
+
+  const lockNutG = new THREE.Group(); lockNutG.position.set(0, -0.032, 0);
+  const wash = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.005, 24), matSteel); wash.position.set(0, 0.012, 0);
+  const lNut = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.023, 0.018, 6), matBrass);
+  lockNutG.add(wash, lNut); scene.add(lockNutG); reg(lockNutG, 'lock_nut');
+
+  const swivelG = new THREE.Group(); swivelG.position.set(0, 0.105, 0); scene.add(swivelG);
+  const spoutM = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,0.21,0),new THREE.Vector3(0,0.315,0.055),new THREE.Vector3(0,0.323,0.135),new THREE.Vector3(0,0.275,0.195),new THREE.Vector3(0,0.205,0.215)]), 36, 0.0125, 16, false), matBrushed304);
+  swivelG.add(spoutM);
+  const nozzleG = new THREE.Group(); nozzleG.position.set(0, 0.175, 0.218);
+  nozzleG.add(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.023, 0.068, 22), matBrushed304));
+  const streamMat = new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.65 });
+  const streamM = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.013, 0.24, 12), streamMat); streamM.position.set(0, -0.155, 0);
+  nozzleG.add(streamM); swivelG.add(nozzleG); reg(swivelG, 'spout');
+
+  const blueCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.01,-0.075,-0.004),new THREE.Vector3(0.055,-0.22,-0.025),new THREE.Vector3(0.18,-0.34,-0.045),new THREE.Vector3(0.32,-0.35,-0.04),new THREE.Vector3(0.36,-0.39,-0.04)]);
+  const blueM = new THREE.Mesh(new THREE.TubeGeometry(blueCurve, 40, 0.0075, 12, false), matBlue); scene.add(blueM); reg(blueM, 'blue_pipe');
+  const redCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.01,-0.075,-0.004),new THREE.Vector3(-0.055,-0.23,-0.025),new THREE.Vector3(-0.16,-0.30,-0.05),new THREE.Vector3(-0.23,-0.26,-0.055),new THREE.Vector3(-0.23,-0.195,-0.055)]);
+  const redM = new THREE.Mesh(new THREE.TubeGeometry(redCurve, 40, 0.0075, 12, false), matRed); scene.add(redM); reg(redM, 'red_pipe');
+
+  const weightG = new THREE.Group();
+  weightG.add(new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.068, 22), matWeight));
+  weightG.add(new THREE.Mesh(new THREE.CylinderGeometry(0.0255, 0.0255, 0.012, 22), new THREE.MeshStandardMaterial({ color: 0xf59e0b })));
+  scene.add(weightG); reg(weightG, 'weight');
+
+  let extHose = null, pullLoop = null;
+  function updatePull(cm) {
+    const d = cm / 100;
+    nozzleG.position.set(0, 0.175 - d*0.42, 0.218 + d*0.55);
+    nozzleG.rotation.x = d * 0.75;
+    if (extHose) { swivelG.remove(extHose); extHose.geometry.dispose(); extHose = null; }
+    if (d > 0.005) {
+      extHose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.205,0.215),new THREE.Vector3(0,0.19-d*0.12,0.218+d*0.22),new THREE.Vector3(0,0.19-d*0.42,0.218+d*0.53)]), 18, 0.0075, 10, false), matHose);
+      swivelG.add(extHose);
+    }
+    if (pullLoop) { scene.remove(pullLoop); pullLoop.geometry.dispose(); }
+    const by = -0.56 + d*0.65;
+    pullLoop = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,-0.075,0.012),new THREE.Vector3(0.02,by+0.16,0.045),new THREE.Vector3(0.04,by,0.055),new THREE.Vector3(-0.03,by+0.04,0.03),new THREE.Vector3(-0.025,-0.14,0.018),new THREE.Vector3(0,-0.075,0.008)]), 36, 0.0068, 10, false), matHose);
+    scene.add(pullLoop);
+    weightG.position.set(0.036, Math.min(-0.18, by + 0.08), 0.052);
+  }
+  updatePull(0);
+
+  const safeGeo = new THREE.BoxGeometry(0.15, 0.44, 0.15);
+  const safeZone = new THREE.Mesh(safeGeo, new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.14, depthWrite: false }));
+  safeZone.position.set(0.015, -0.37, 0.045);
+  safeZone.add(new THREE.LineSegments(new THREE.EdgesGeometry(safeGeo), new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.7 })));
+  scene.add(safeZone);
+
+  const dimsG = new THREE.Group(); scene.add(dimsG);
+  function addDim(a, b, col) {
+    dimsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: col })));
+  }
+  addDim([0.13,0,0],[0.13,0.428,0],0xfbbf24); addDim([0,0.025,0],[0,0.025,-0.09],0x38bdf8); addDim([-0.06,-0.60,0.12],[0.09,-0.60,0.12],0x10b981);
+
+  const flowG = new THREE.Group(); scene.add(flowG);
+  const pGeo = new THREE.SphereGeometry(0.0085, 8, 8);
+  const pBM = new THREE.MeshBasicMaterial({ color: 0x60a5fa }), pRM = new THREE.MeshBasicMaterial({ color: 0xf87171 });
+  const cPs = [], hPs = [], mPs = [];
+  for (let i = 0; i < 9; i++) {
+    const a = new THREE.Mesh(pGeo, pBM); a.userData.t = i/9; flowG.add(a); cPs.push(a);
+    const b = new THREE.Mesh(pGeo, pRM); b.userData.t = i/9; flowG.add(b); hPs.push(b);
+    const c = new THREE.Mesh(pGeo, pBM); c.userData.t = i/9; flowG.add(c); mPs.push(c);
+  }
+
+  let camGoal = null;
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let dPos = { x: 0, y: 0 };
+  canvas.addEventListener('pointerdown', e => { dPos = { x: e.clientX, y: e.clientY }; camGoal = null; });
+  canvas.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - dPos.x, e.clientY - dPos.y) > 5) return;
+    const r = canvas.getBoundingClientRect();
+    ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ptr, camera);
+    const hits = ray.intersectObjects(interactiveParts, false);
+    if (hits.length) showPart(hits[0].object.userData.partId);
+  });
+
+  function resize() {
+    const w = stageWrap.clientWidth, h = stageWrap.clientHeight;
+    if (w > 0 && h > 0) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); }
+  }
+  new ResizeObserver(resize).observe(stageWrap); resize();
+
+  engineApi = {
+    flyTo(key) { const p = camPresets[key]; if (p) camGoal = { pos: new THREE.Vector3(...p.pos), target: new THREE.Vector3(...p.target) }; },
+    syncState() {
+      matSink.opacity = state.xray ? 0.30 : 0.96;
+      matCounter.opacity = state.xray ? 0.36 : 0.95;
+      dimsG.visible = state.dims;
+      flowG.visible = state.flow;
+      safeZone.visible = (state.step === 0 || state.step === 4 || state.step === 5);
+      swivelG.rotation.y = THREE.MathUtils.degToRad(state.rotDeg);
+      updatePull(state.pullCm);
+      if (state.water === 'off') { handlePivot.rotation.set(0,0,0); streamM.visible = false; md8LedMat.color.setHex(0x334155); }
+      else if (state.water === 'cold') { handlePivot.rotation.set(-0.32,0,-0.32); streamM.visible = true; streamMat.color.setHex(0x60a5fa); md8LedMat.color.setHex(0x334155); }
+      else { handlePivot.rotation.set(0.35,0,-0.32); streamM.visible = true; streamMat.color.setHex(0xfb923c); md8LedMat.color.setHex(0xf97316); }
+    }
+  };
+
+  engineBadge.textContent = 'Three.js WebGL 3D';
+  const clock = new THREE.Clock(), tmp = new THREE.Vector3();
+  function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (camGoal) {
+      camera.position.lerp(camGoal.pos, 0.09); controls.target.lerp(camGoal.target, 0.09);
+      if (camera.position.distanceTo(camGoal.pos) < 0.008) camGoal = null;
+    }
+    if (state.nutAnimTimer > 0) {
+      state.nutAnimTimer -= dt;
+      const pr = 1 - Math.max(0, state.nutAnimTimer / 2.6);
+      lockNutG.position.y = -0.068 + pr * 0.036; lockNutG.rotation.y += dt * 10;
+    } else lockNutG.position.y = -0.032;
+
+    if (state.flow && state.water !== 'off') {
+      const sp = 0.42 * dt;
+      cPs.forEach(p => { p.visible = state.water === 'cold'; if (p.visible) { p.userData.t = (p.userData.t + sp) % 1; p.position.copy(blueCurve.getPoint(1 - p.userData.t)); } });
+      mPs.forEach(p => { p.visible = state.water === 'hot'; if (p.visible) { p.userData.t = (p.userData.t + sp*0.8) % 1; p.position.copy(md8ColdCurve.getPoint(p.userData.t)); } });
+      hPs.forEach(p => { p.visible = state.water === 'hot'; if (p.visible) { p.userData.t = (p.userData.t + sp) % 1; p.position.copy(redCurve.getPoint(1 - p.userData.t)); } });
+    } else { cPs.forEach(p=>p.visible=false); hPs.forEach(p=>p.visible=false); mPs.forEach(p=>p.visible=false); }
+
+    controls.update(); renderer.render(scene, camera);
+    if (state.labels) {
+      const w = stageWrap.clientWidth, h = stageWrap.clientHeight;
+      for (const item of labelEls) {
+        tmp.set(...item.pos).project(camera);
+        if (tmp.z > 1) item.el.style.opacity = '0';
+        else {
+          const x = (tmp.x*0.5+0.5)*w, y = (-tmp.y*0.5+0.5)*h;
+          item.el.style.left = x + 'px'; item.el.style.top = y + 'px';
+          item.el.style.opacity = (x > 20 && x < w - 20 && y > 20 && y < h - 30) ? '1' : '0';
+        }
+      }
     }
   }
+  loop();
+}
 
-  // Lock nut tightening demo animation
-  if (nutAnimTimer > 0) {
-    nutAnimTimer -= dt;
-    const progress = 1 - Math.max(0, nutAnimTimer / 2.6);
-    lockNutGroup.position.y = -0.068 + progress * 0.036;
-    lockNutGroup.rotation.y += dt * 10;
-  } else {
-    lockNutGroup.position.y = -0.032;
+// =========================================================
+// ENGINE B: ZERO-WEBGL 3D PERSPECTIVE CANVAS 2D ENGINE (100% Fallback!)
+// Works inside Orca inline viewer, WeChat, RDP, no-GPU browsers!
+// =========================================================
+function startCanvas3DEngine() {
+  // Replace canvas cleanly so no tainted context
+  const oldC = document.getElementById('canvas3d');
+  const canvas = document.createElement('canvas');
+  canvas.id = 'canvas3d';
+  canvas.className = 'stage-canvas';
+  oldC.replaceWith(canvas);
+  const ctx = canvas.getContext('2d');
+  engineBadge.textContent = '3D 兼容透视渲染（免 WebGL）';
+
+  // Vector math helpers
+  const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const norm = v => { const l = Math.hypot(v[0],v[1],v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+  const lerp3 = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+  const rotY = (p, rad) => { const c = Math.cos(rad), s = Math.sin(rad); return [p[0]*c + p[2]*s, p[1], -p[0]*s + p[2]*c]; };
+
+  // Catmull-Rom 3D curve sampler
+  function sampleCurve(pts, steps = 28) {
+    const out = [];
+    const n = pts.length;
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+      const segs = Math.max(4, Math.round(steps / (n - 1)));
+      for (let j = 0; j < segs; j++) {
+        const t = j / segs, t2 = t * t, t3 = t2 * t;
+        const f = k => 0.5 * ((2*p1[k]) + (-p0[k]+p2[k])*t + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2 + (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3);
+        out.push([f(0), f(1), f(2)]);
+      }
+    }
+    out.push(pts[n - 1]);
+    return out;
+  }
+  function pointAt(sampled, t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const idx = clamped * (sampled.length - 1);
+    const i = Math.floor(idx), f = idx - i;
+    return lerp3(sampled[i], sampled[Math.min(sampled.length - 1, i + 1)], f);
   }
 
-  // Water flow particles animation
-  if (showFlow && waterMode !== 'off') {
-    const speed = 0.42 * dt;
-    // Cold pipe flows when cold mode is active
-    coldParticles.forEach(p => {
-      p.visible = (waterMode === 'cold');
-      if (p.visible) {
-        p.userData.t = (p.userData.t + speed) % 1;
-        // Flow from right cold tee (1) -> up to faucet base (0)
-        p.position.copy(bluePipeCurve.getPoint(1 - p.userData.t));
-      }
-    });
-    // Hot loop: Right cold tee -> MD8 -> down -> Red pipe -> faucet base
-    md8ColdParticles.forEach(p => {
-      p.visible = (waterMode === 'hot');
-      if (p.visible) {
-        p.userData.t = (p.userData.t + speed * 0.8) % 1;
-        p.position.copy(md8ColdCurve.getPoint(p.userData.t));
-      }
-    });
-    hotParticles.forEach(p => {
-      p.visible = (waterMode === 'hot');
-      if (p.visible) {
-        p.userData.t = (p.userData.t + speed) % 1;
-        // Flow from MD8 hot outlet (1) -> up into faucet base (0)
-        p.position.copy(redPipeCurve.getPoint(1 - p.userData.t));
-      }
-    });
-  } else {
-    coldParticles.forEach(p => p.visible = false);
-    hotParticles.forEach(p => p.visible = false);
-    md8ColdParticles.forEach(p => p.visible = false);
+  // Orbit Camera in spherical coords around target
+  let camTarget = [...camPresets.overview.target];
+  let camYaw = 0.38, camPitch = 0.34, camDist = 1.48;
+  let goal = null;
+
+  function presetToSpherical(p) {
+    const dx = p.pos[0] - p.target[0], dy = p.pos[1] - p.target[1], dz = p.pos[2] - p.target[2];
+    const dist = Math.hypot(dx, dy, dz);
+    return { target: [...p.target], yaw: Math.atan2(dx, dz), pitch: Math.asin(Math.max(-0.98, Math.min(0.98, dy / dist))), dist };
   }
+  const initS = presetToSpherical(camPresets.overview);
+  camTarget = initS.target; camYaw = initS.yaw; camPitch = initS.pitch; camDist = initS.dist;
 
-  controls.update();
-  renderer.render(scene, camera);
+  // Pointer & touch orbit + pinch zoom + click hit-test
+  let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, pinchDist = 0;
+  let hitTargets = [];
 
-  // Update floating 3D HTML labels
-  if (labelsOn) {
-    const w = stageWrap.clientWidth;
-    const h = stageWrap.clientHeight;
-    for (const item of labelEls) {
-      tmpVec.copy(item.pos).project(camera);
-      if (tmpVec.z > 1) {
-        item.el.style.opacity = '0';
-      } else {
-        const x = (tmpVec.x * 0.5 + 0.5) * w;
-        const y = (-tmpVec.y * 0.5 + 0.5) * h;
-        item.el.style.left = `${x}px`;
-        item.el.style.top = `${y}px`;
-        item.el.style.opacity = (x > 20 && x < w - 20 && y > 20 && y < h - 30) ? '1' : '0';
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; goal = null; lastX = downX = e.clientX; lastY = downY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (e.buttons === 2 || e.shiftKey) {
+      camTarget[0] -= dx * 0.0014 * camDist;
+      camTarget[1] += dy * 0.0014 * camDist;
+    } else {
+      camYaw -= dx * 0.008;
+      camPitch = Math.max(-1.35, Math.min(1.45, camPitch + dy * 0.008));
+    }
+  });
+  canvas.addEventListener('pointerup', e => {
+    dragging = false;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) <= 6) {
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      let best = null, bestD = 26;
+      for (const h of hitTargets) {
+        const d = Math.hypot(mx - h.x, my - h.y);
+        if (d < bestD) { bestD = d; best = h.id; }
+      }
+      if (best) showPart(best);
+    }
+  });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault(); goal = null;
+    camDist = Math.max(0.38, Math.min(2.8, camDist * (e.deltaY > 0 ? 1.09 : 0.91)));
+  }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinchDist > 0) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      camDist = Math.max(0.38, Math.min(2.8, camDist * (pinchDist / d)));
+      pinchDist = d;
+    }
+  }, { passive: true });
+
+  // Static sampled 3D curves
+  const bluePts = sampleCurve([[0.01,-0.075,-0.004],[0.055,-0.22,-0.025],[0.18,-0.34,-0.045],[0.32,-0.35,-0.04],[0.36,-0.39,-0.04]], 26);
+  const redPts = sampleCurve([[-0.01,-0.075,-0.004],[-0.055,-0.23,-0.025],[-0.16,-0.30,-0.05],[-0.23,-0.26,-0.055],[-0.23,-0.195,-0.055]], 26);
+  const md8ColdPts = sampleCurve([[0.36,-0.44,-0.04],[0.16,-0.46,-0.06],[-0.08,-0.34,-0.065],[-0.18,-0.10,-0.055],[-0.18,0.24,-0.055]], 30);
+  const md8HotDropPts = sampleCurve([[-0.26,0.24,-0.055],[-0.26,-0.08,-0.055],[-0.23,-0.16,-0.055]], 14);
+  const drainDownPts = sampleCurve([[-0.08,-0.295,0.19],[-0.14,-0.44,0.12],[-0.18,-0.66,0.04]], 14);
+  const baseSpoutLocal = sampleCurve([[0,0,0],[0,0.21,0],[0,0.315,0.055],[0,0.323,0.135],[0,0.275,0.195],[0,0.205,0.215]], 24);
+
+  let W = 600, H = 490;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stageWrap.clientWidth || 600;
+    H = stageWrap.clientHeight || 490;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(resize).observe(stageWrap); resize();
+
+  engineApi = {
+    flyTo(key) { const p = camPresets[key]; if (p) goal = presetToSpherical(p); },
+    syncState() {}
+  };
+
+  let animTime = 0, lastTs = performance.now();
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - lastTs) / 1000, 0.05);
+    lastTs = now;
+    animTime += dt;
+
+    if (goal) {
+      camYaw += (goal.yaw - camYaw) * 0.12;
+      camPitch += (goal.pitch - camPitch) * 0.12;
+      camDist += (goal.dist - camDist) * 0.12;
+      camTarget = lerp3(camTarget, goal.target, 0.12);
+      if (Math.abs(goal.yaw - camYaw) < 0.005 && Math.abs(goal.pitch - camPitch) < 0.005 && Math.abs(goal.dist - camDist) < 0.005) goal = null;
+    }
+
+    let nutY = -0.032, nutSpin = 0;
+    if (state.nutAnimTimer > 0) {
+      state.nutAnimTimer -= dt;
+      const pr = 1 - Math.max(0, state.nutAnimTimer / 2.6);
+      nutY = -0.068 + pr * 0.036;
+      nutSpin = animTime * 8;
+    }
+
+    // Camera basis
+    const camPos = [
+      camTarget[0] + camDist * Math.cos(camPitch) * Math.sin(camYaw),
+      camTarget[1] + camDist * Math.sin(camPitch),
+      camTarget[2] + camDist * Math.cos(camPitch) * Math.cos(camYaw)
+    ];
+    const forward = norm(sub(camTarget, camPos));
+    const right = norm(cross(forward, [0, 1, 0]));
+    const up = cross(right, forward);
+    const focal = H / (2 * Math.tan((42 * Math.PI / 180) / 2));
+
+    function proj(p) {
+      const v = sub(p, camPos);
+      const z = dot(v, forward);
+      if (z < 0.06) return null;
+      const x = dot(v, right), y = dot(v, up);
+      return { x: W / 2 + (x / z) * focal, y: H / 2 - (y / z) * focal, z, scale: focal / z };
+    }
+
+    // Clear sky/stage backdrop
+    const bg = ctx.createRadialGradient(W*0.5, H*0.35, 30, W*0.5, H*0.5, Math.max(W, H)*0.75);
+    bg.addColorStop(0, '#1e293b'); bg.addColorStop(1, '#0b1220');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Draw list for painter's Z-sorting
+    const drawOps = [];
+    hitTargets = [];
+
+    function pushQuad(pts3, fill, stroke = null, lw = 1) {
+      const ps = pts3.map(proj);
+      if (ps.some(p => !p)) return;
+      const avgZ = ps.reduce((s, p) => s + p.z, 0) / ps.length;
+      drawOps.push({
+        z: avgZ,
+        fn() {
+          ctx.beginPath();
+          ctx.moveTo(ps[0].x, ps[0].y);
+          for (let i = 1; i < ps.length; i++) ctx.lineTo(ps[i].x, ps[i].y);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        }
+      });
+    }
+
+    function pushBox(cx, cy, cz, sx, sy, sz, fill, stroke, partId = null) {
+      const hx = sx/2, hy = sy/2, hz = sz/2;
+      const v = [
+        [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+        [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+      ];
+      const faces = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+      for (const f of faces) pushQuad(f.map(i => v[i]), fill, stroke, 1);
+      if (partId) {
+        const c = proj([cx, cy, cz]);
+        if (c) hitTargets.push({ x: c.x, y: c.y, id: partId });
+      }
+    }
+
+    function pushLine(a, b, stroke, widthMeters = 0.008, dashed = false, partId = null) {
+      const pa = proj(a), pb = proj(b);
+      if (!pa || !pb) return;
+      const avgZ = (pa.z + pb.z) * 0.5;
+      const pxW = Math.max(1.2, widthMeters * ((pa.scale + pb.scale) * 0.5));
+      drawOps.push({
+        z: avgZ,
+        fn() {
+          ctx.save();
+          if (dashed) ctx.setLineDash([5, 4]);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = pxW;
+          ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+          ctx.restore();
+        }
+      });
+      if (partId) hitTargets.push({ x: (pa.x+pb.x)/2, y: (pa.y+pb.y)/2, id: partId });
+    }
+
+    function pushTube(pts, color, hiColor, rMeters, partId = null) {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const pa = proj(pts[i]), pb = proj(pts[i+1]);
+        if (!pa || !pb) continue;
+        const avgZ = (pa.z + pb.z) * 0.5;
+        const pxW = Math.max(2, rMeters * 2 * ((pa.scale + pb.scale) * 0.5));
+        drawOps.push({
+          z: avgZ,
+          fn() {
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(2,6,23,0.45)';
+            ctx.lineWidth = pxW + 2;
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = pxW;
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+            if (hiColor) {
+              ctx.strokeStyle = hiColor;
+              ctx.lineWidth = Math.max(1, pxW * 0.32);
+              ctx.beginPath(); ctx.moveTo(pa.x, pa.y - pxW*0.15); ctx.lineTo(pb.x, pb.y - pxW*0.15); ctx.stroke();
+            }
+          }
+        });
+        if (partId && i % 4 === 0) hitTargets.push({ x: (pa.x+pb.x)/2, y: (pa.y+pb.y)/2, id: partId });
+      }
+    }
+
+    function pushSphere(p3, rMeters, fill, stroke = null, partId = null) {
+      const p = proj(p3);
+      if (!p) return;
+      const r = Math.max(2.5, rMeters * p.scale);
+      drawOps.push({
+        z: p.z,
+        fn() {
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = fill; ctx.fill();
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+        }
+      });
+      if (partId) hitTargets.push({ x: p.x, y: p.y, id: partId });
+    }
+
+    // 1. Floor grid at Y = -0.68
+    for (let g = -0.6; g <= 0.61; g += 0.15) {
+      pushLine([g, -0.68, -0.2], [g, -0.68, 0.55], 'rgba(100,116,139,0.22)', 0.002);
+    }
+    for (let g = -0.2; g <= 0.56; g += 0.15) {
+      pushLine([-0.6, -0.68, g], [0.6, -0.68, g], 'rgba(100,116,139,0.22)', 0.002);
+    }
+
+    // 2. Back wall & cabinet wood hints
+    pushQuad([[-0.54,-0.68,-0.09],[0.54,-0.68,-0.09],[0.54,0.62,-0.09],[-0.54,0.62,-0.09]], 'rgba(226,232,240,0.06)', 'rgba(148,163,184,0.18)');
+    pushQuad([[0.46,-0.68,-0.09],[0.46,-0.68,0.45],[0.46,0,-0.09],[0.46,0,0.45]].sort(()=>0), null); // skip
+    pushQuad([[0.46,-0.68,-0.09],[0.46,-0.68,0.45],[0.46,0,0.45],[0.46,0,-0.09]], 'rgba(217,160,102,0.07)', 'rgba(217,160,102,0.22)');
+
+    // 3. Double Sink Bowls & Deck (respects X-Ray!)
+    const sinkFill = state.xray ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.78)';
+    const sinkEdge = state.xray ? 'rgba(203,213,225,0.42)' : 'rgba(226,232,240,0.9)';
+    pushBox(0, -0.01, -0.035, 0.94, 0.02, 0.11, state.xray ? 'rgba(71,85,105,0.26)' : 'rgba(71,85,105,0.85)', 'rgba(148,163,184,0.45)');
+    pushBox(-0.215, -0.105, 0.19, 0.35, 0.21, 0.34, sinkFill, sinkEdge);
+    pushBox(0.215, -0.105, 0.19, 0.35, 0.21, 0.34, sinkFill, sinkEdge);
+    // Mounting hole ring
+    pushSphere([0, 0.002, 0], 0.024, 'rgba(212,160,23,0.45)', '#f59e0b', 'hole');
+
+    // 4. Drain pipes & red bucket
+    pushTube([[-0.215,-0.21,0.19],[-0.215,-0.295,0.19],[0.215,-0.295,0.19],[0.215,-0.21,0.19]], '#64748b', '#94a3b8', 0.018, 'drain');
+    pushTube(drainDownPts, '#64748b', '#94a3b8', 0.020, 'drain');
+    pushBox(0.28, -0.555, 0.28, 0.18, 0.24, 0.18, 'rgba(153,27,27,0.22)', 'rgba(248,113,113,0.42)', 'bucket');
+
+    // 5. Hannover MD8 Instant Heater + 2 Corrugated Pipes
+    const md8Glow = state.water === 'hot' ? '#f97316' : '#475569';
+    pushBox(-0.24, 0.38, -0.055, 0.18, 0.28, 0.065, 'rgba(185,28,28,0.88)', '#fca5a5', 'md8');
+    pushBox(-0.24, 0.29, -0.02, 0.13, 0.06, 0.008, '#0f172a', md8Glow, 'md8');
+    pushSphere([-0.24, 0.29, -0.015], 0.015, md8Glow, '#fff7ed', 'md8');
+    pushTube(md8ColdPts, '#94a3b8', '#e2e8f0', 0.009, 'md8_cold');
+    pushTube(md8HotDropPts, '#94a3b8', '#e2e8f0', 0.009, 'hot_outlet');
+    // Left-rear Hot Outlet Fitting
+    pushBox(-0.23, -0.185, -0.055, 0.032, 0.042, 0.032, '#d4a017', '#fde047', 'hot_outlet');
+    // Right Cold Angle Valve + Tee
+    pushBox(0.36, -0.43, -0.04, 0.034, 0.095, 0.034, '#cbd5e1', '#f8fafc', 'cold_valve');
+    pushSphere([0.36, -0.44, 0.005], 0.022, '#2563eb', '#93c5fd', 'cold_valve');
+
+    // 6. Blue & Red 80cm 304 Braided Pipes
+    pushTube(bluePts, '#2563eb', '#93c5fd', 0.008, 'blue_pipe');
+    pushTube(redPts, '#dc2626', '#fca5a5', 0.008, 'red_pipe');
+
+    // 7. Faucet Fixed Base + Brass Lock Nut + Handle
+    pushTube([[0, 0.0, 0], [0, 0.108, 0]], '#cbd5e1', '#f8fafc', 0.021, 'spout');
+    pushTube([[0, -0.005, 0], [0, -0.075, 0]], '#b45309', '#facc15', 0.015, 'lock_nut');
+    // Brass Lock Nut (animated!)
+    const nutSize = 0.046;
+    pushBox(0, nutY, 0, nutSize, 0.02, nutSize, '#eab308', '#fef08a', 'lock_nut');
+    if (nutSpin > 0) pushSphere([0.035*Math.cos(nutSpin), nutY, 0.035*Math.sin(nutSpin)], 0.007, '#fbbf24');
+    // Single handle lever
+    const hTiltZ = state.water === 'off' ? 0 : (state.water === 'hot' ? 0.032 : -0.032);
+    const hOutX = state.water === 'off' ? 0.035 : 0.055;
+    pushTube([[0.018, 0.068, 0], [hOutX, 0.115, hTiltZ]], '#e2e8f0', '#ffffff', 0.007, 'handle');
+
+    // 8. Swivel Spout + Pull-out Nozzle + Water Stream
+    const rad = state.rotDeg * Math.PI / 180;
+    const spoutPts = baseSpoutLocal.map(p => {
+      const r = rotY(p, rad);
+      return [r[0], r[1] + 0.105, r[2]];
+    });
+    pushTube(spoutPts, '#cbd5e1', '#ffffff', 0.0125, 'spout');
+
+    const d = state.pullCm / 100;
+    const nozzleLocal = [0, 0.175 - d*0.42, 0.218 + d*0.55];
+    const nozzleWorld = (() => { const r = rotY(nozzleLocal, rad); return [r[0], r[1] + 0.105, r[2]]; })();
+    const spoutTip = spoutPts[spoutPts.length - 1];
+    if (d > 0.005) {
+      const midL = rotY([0, 0.19 - d*0.12, 0.218 + d*0.22], rad);
+      pushTube(sampleCurve([spoutTip, [midL[0], midL[1]+0.105, midL[2]], nozzleWorld], 12), '#475569', '#94a3b8', 0.007, 'spout');
+    }
+    pushSphere(nozzleWorld, 0.022, '#e2e8f0', '#ffffff', 'spout');
+
+    if (state.water !== 'off') {
+      const streamCol = state.water === 'hot' ? 'rgba(251,146,60,0.72)' : 'rgba(96,165,250,0.72)';
+      const streamEnd = [nozzleWorld[0], Math.max(-0.20, nozzleWorld[1] - 0.24), nozzleWorld[2] + d*0.1];
+      pushLine(nozzleWorld, streamEnd, streamCol, 0.014);
+    }
+
+    // 9. Pull-out U-Loop Hose + Gravity Weight + Safe Zone
+    const by = -0.56 + d * 0.65;
+    const pullPts = sampleCurve([[0,-0.075,0.012],[0.02,by+0.16,0.045],[0.04,by,0.055],[-0.03,by+0.04,0.03],[-0.025,-0.14,0.018],[0,-0.075,0.008]], 26);
+    pushTube(pullPts, '#475569', '#94a3b8', 0.0068, 'weight');
+    const wy = Math.min(-0.18, by + 0.08);
+    pushBox(0.036, wy, 0.052, 0.046, 0.068, 0.046, '#111827', '#f59e0b', 'weight');
+
+    if (state.step === 0 || state.step === 4 || state.step === 5) {
+      pushBox(0.015, -0.37, 0.045, 0.15, 0.44, 0.15, 'rgba(16,185,129,0.10)', 'rgba(16,185,129,0.68)');
+    }
+
+    // 10. Dimension Rulers
+    if (state.dims) {
+      pushLine([0.13, 0, 0], [0.13, 0.428, 0], '#fbbf24', 0.004, true);
+      pushLine([0, 0.025, 0], [0, 0.025, -0.09], '#38bdf8', 0.004, true);
+      pushLine([-0.06, -0.60, 0.12], [0.09, -0.60, 0.12], '#10b981', 0.004, true);
+    }
+
+    // 11. Animated Water Flow Particles
+    if (state.flow && state.water !== 'off') {
+      const baseT = (animTime * 0.42) % 1;
+      for (let i = 0; i < 8; i++) {
+        const t = (baseT + i / 8) % 1;
+        if (state.water === 'cold') {
+          pushSphere(pointAt(bluePts, 1 - t), 0.010, '#60a5fa', '#dbeafe');
+        } else {
+          pushSphere(pointAt(md8ColdPts, t), 0.009, '#60a5fa', '#dbeafe');
+          pushSphere(pointAt(redPts, 1 - t), 0.010, '#f87171', '#fee2e2');
+        }
+      }
+    }
+
+    // Sort back-to-front and render!
+    drawOps.sort((a, b) => b.z - a.z);
+    for (const op of drawOps) op.fn();
+
+    // Update 3D HTML Labels
+    if (state.labels) {
+      for (const item of labelEls) {
+        const p = proj(item.pos);
+        if (!p || p.x < 20 || p.x > W - 20 || p.y < 20 || p.y > H - 30) {
+          item.el.style.opacity = '0';
+        } else {
+          item.el.style.left = p.x + 'px';
+          item.el.style.top = p.y + 'px';
+          item.el.style.opacity = '1';
+        }
       }
     }
   }
+  requestAnimationFrame(frame);
 }
-animate();
-fallback.style.display = 'none';
+
+// Boot: try Three.js WebGL first, fallback cleanly to Zero-WebGL 3D Canvas engine!
+(async () => {
+  try {
+    await tryStartThreeWebGL();
+  } catch (err) {
+    startCanvas3DEngine();
+  }
+  applyStep(0);
+})();
 </script>
 </body>
 </html>
